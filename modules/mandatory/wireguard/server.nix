@@ -26,6 +26,10 @@ in
         publicKey = lib.strings.trim (builtins.readFile ../../../secrets/wireguard-keys/laptop-home.pub);
         allowedIPs = [ "${laptop.wg-home-ip}/32" ];
       }
+      { # iphone 6s
+        publicKey = "prd8hmQ0nVf4kSezaqhPqnqkDZUjooxWwXp8JhKc32E=";
+        allowedIPs = ["10.100.0.3/32"];
+      }
     ];
   };
 
