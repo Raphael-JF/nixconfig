@@ -19,8 +19,7 @@
           "1.0.0.1"
         ];
       };
-
-      http.address = "127.0.0.1:${config.globals.ports.adguard-frontend}";
+      http.address = "127.0.0.1:${toString config.globals.ports.adguard-frontend}";
 
       filtering = {
         protection_enabled = true;
