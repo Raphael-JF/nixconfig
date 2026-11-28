@@ -33,7 +33,7 @@ let
   '';
 
   checkedServices = lib.filterAttrs
-    (_: service: service.checkhealth)
+    (_: service: service.healthchecks)
     config.globals.raph-services;
 in 
 {
@@ -51,8 +51,8 @@ in
   } //
   lib.mapAttrs' (name: _:
     lib.nameValuePair "healthchecks-uuid-${name}" { # name is the service name (see config.globals.raph-services)
-      owner = "checkhealth";
-      group = "checkhealth";
+      owner = "healthchecks";
+      group = "healthchecks";
       mode = "0400";
     }
   ) checkedServices;
@@ -61,11 +61,11 @@ in
   systemd.services = lib.mapAttrs (name: _: {
     serviceConfig = {
       ExecStartPre = lib.mkBefore [
-        "-+${pkgs.util-linux}/bin/runuser -u checkhealth -- ${pingScript} ${name} start"
+        "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} start"
       ];
 
       ExecStopPost = lib.mkAfter [
-        "-+${pkgs.util-linux}/bin/runuser -u checkhealth -- ${pingScript} ${name} \${SERVICE_RESULT}"
+        "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} \${SERVICE_RESULT}"
       ];
     };
   }) checkedServices;

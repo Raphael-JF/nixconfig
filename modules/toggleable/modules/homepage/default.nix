@@ -7,7 +7,7 @@ let
   python = pkgs.python3.withPackages (ps: with ps; [ argon2-cffi flask waitress ]);
 
   checkedServices = lib.filterAttrs
-    (_: service: service.checkhealth)
+    (_: service: service.healthchecks)
     config.globals.raph-services;
 in
 {

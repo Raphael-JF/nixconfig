@@ -38,7 +38,7 @@ in
 
       type = lib.types.attrsOf (lib.types.submodule {
         options = {
-          checkhealth = lib.mkEnableOption "Healthchecks monitoring";
+          healthchecks = lib.mkEnableOption "Healthchecks monitoring";
         };
       });
     };

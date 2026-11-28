@@ -15,7 +15,7 @@
       lib.mapAttrs' (name: cfg: lib.nameValuePair
         ("icloud-backup-${name}")
         {
-          checkhealth = true; # Enable healthchecks for this service if checkhealth is working
+          healthchecks = true; # Enable healthchecks for this service if healthchecks is working
         }
       )
       config.services.icloud-backup.instances;
