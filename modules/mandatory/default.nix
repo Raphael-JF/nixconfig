@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./adguard
     ./bash.nix
     ./boot.nix  
     ./locale.nix
