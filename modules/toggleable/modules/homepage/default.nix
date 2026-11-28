@@ -5,10 +5,6 @@ let
   authPort = config.globals.ports.homepage-auth;
   authBackend = "http://127.0.0.1:${toString authPort}";
   python = pkgs.python3.withPackages (ps: with ps; [ argon2-cffi flask waitress ]);
-
-  checkedServices = lib.filterAttrs
-    (_: service: service.healthchecks)
-    config.globals.raph-services;
 in
 {
   imports  = [
@@ -141,9 +137,9 @@ in
       HOMEPAGE_VAR_HEALTHCHECKS_API_KEY=${config.sops.placeholder."healthchecks-api-key"}
       HOMEPAGE_VAR_NEXTCLOUD_PASSWORD=${config.sops.placeholder."nextcloud-password"}
 
-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _: 
+      ${lib.concatStringsSep "\n" (lib.map (name: 
         "HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings ["-"] ["_"] name}=${config.sops.placeholder."healthchecks-uuid-${name}"}"
-      ) checkedServices)}
+      ) config.globals.generated.checked-raph-services)}
 '';    restartUnits = [ "homepage-dashboard.service" ];
   };
 

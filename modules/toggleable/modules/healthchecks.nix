@@ -31,10 +31,6 @@ let
       --retry-max-time 10 \
       "$url" > /dev/null
   '';
-
-  checkedServices = lib.filterAttrs
-    (_: service: service.healthchecks)
-    config.globals.raph-services;
 in 
 {
 
@@ -49,16 +45,16 @@ in
 
     "healthchecks-api-key" = {};
   } //
-  lib.mapAttrs' (name: _:
-    lib.nameValuePair "healthchecks-uuid-${name}" { # name is the service name (see config.globals.raph-services)
+  lib.listToAttrs (map (name:
+    lib.nameValuePair "healthchecks-uuid-${name}" {
       owner = "healthchecks";
       group = "healthchecks";
       mode = "0400";
     }
-  ) checkedServices;
+  ) config.globals.generated.checked-raph-services);
 
 
-  systemd.services = lib.mapAttrs (name: _: {
+  systemd.services = lib.genAttrs config.globals.generated.checked-raph-services (name: {
     serviceConfig = {
       ExecStartPre = lib.mkBefore [
         "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} start"
@@ -68,7 +64,7 @@ in
         "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} \${SERVICE_RESULT}"
       ];
     };
-  }) checkedServices;
+  });
 
   services.healthchecks = {
     enable = true;

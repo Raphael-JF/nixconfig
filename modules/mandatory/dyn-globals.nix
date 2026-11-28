@@ -42,6 +42,12 @@ in
         };
       });
     };
+
+    generated.checked-raph-services = lib.mkOption {
+      default = [];
+
+      type = lib.types.listOf lib.types.str;
+    };
   };
 
   config.globals = {
@@ -80,5 +86,10 @@ in
     };
 
     iphone.wg-home-ip = "10.100.0.3";
-  };
+
+    generated.checked-raph-services =
+      lib.attrNames (lib.filterAttrs
+        (_: service: service.healthchecks)
+        config.globals.raph-services);
+      };
 }
