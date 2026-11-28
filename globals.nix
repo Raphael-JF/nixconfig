@@ -4,15 +4,19 @@
 
   ports = {
     ssh = 22;
+    
+    adguard-backend = 53;
 
     http = 80;
     https = 443;
 
     recipiz-backend = 3000;
 
+    adguard-frontend = 3003;
+    
+    healthchecks = 8000;
     homepage = 8082;
     homepage-auth = 8083;
-    healthchecks = 8000;
 
     wg-server-home = 51820;
     wg-desktop-gaming = 51821;
@@ -29,12 +33,15 @@
   server = {
     ip = "192.168.1.37";
     network-interface = "enp0s20f0u4";
-
     wg-home-ip = "10.100.0.1";
   };
 
   laptop = {
     wg-gaming-ip = "10.101.0.2";
     wg-home-ip = "10.100.0.2";
+  };
+
+  iphone = {
+    wg-home-ip = "10.100.0.3";
   };
 }

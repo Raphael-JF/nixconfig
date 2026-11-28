@@ -1,6 +1,5 @@
-{...}:
+{ globals, lib, ...}:
 {
-  networking.wg-quick.interfaces.wg-home.dns = [
-    "10.100.0.1"
-  ];
+  networking.networkmanager.ensureProfiles.profiles.wg-home.ipv4.dns =
+    lib.mkForce "${globals.server.wg-home-ip};";
 }
