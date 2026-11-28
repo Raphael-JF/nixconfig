@@ -86,7 +86,7 @@
     }
   ];
   
-  services.icloudBackup = {
+  services.icloud-backup = {
     enable = true;
     instances = {
       raph = {

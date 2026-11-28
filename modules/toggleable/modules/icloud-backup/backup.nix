@@ -1,6 +1,6 @@
-{ pkgs, lib, config, globals, ... }:
+{ pkgs, lib, config,   ... }:
 {
-  config = lib.mkIf config.services.icloudBackup.enable {
+  config = {
     
     systemd.tmpfiles.rules = lib.concatLists (
       lib.mapAttrsToList
@@ -8,39 +8,37 @@
           "d ${cfg.savePath} 2770 icloudSystemUser-${name} icloudPhotos -"
           "a+ /data/nextcloud/data - - - - u:icloudSystemUser-${name}:--x"
         ])
-        config.services.icloudBackup.instances
+        config.services.icloud-backup.instances
     );
+
+    config.raph-services = 
+      lib.mapAttrs' (name: cfg: lib.nameValuePair
+        ("icloud-backup-${name}")
+        {
+          checkhealth = true; # Enable healthchecks for this service if checkhealth is working
+        }
+      )
+      config.services.icloud-backup.instances;
 
     systemd.services =
       lib.mapAttrs' 
       (name: cfg: lib.nameValuePair
-        ("icloudBackup-${name}")
+        ("icloud-backup-${name}")
           (
             {
               description = "iCloud backup for ${name}";
 
               serviceConfig = {
-                EnvironmentFile = "-/etc/homepage-dashboard/homepage.env";
                 Type = "oneshot";
                 User = "icloudSystemUser-${name}";
                 UMask = "0007";
               };
               script = ''
-                uuid=$(printenv ${lib.escapeShellArg "HOMEPAGE_VAR_HEALTHCHECKS_${name}"} || true)
-                ping_check() {
-                  if [ -n "$uuid" ]; then
-                    ${pkgs.curl}/bin/curl -fsS --max-time 5 -o /dev/null "http://127.0.0.1:${toString config.globals.ports.healthchecks}/ping/$uuid/$1" || echo "Healthchecks ping failed" >&2
-                  fi
-                }
-                ping_check start
-                status=0
                 ${pkgs.icloudpd}/bin/icloudpd \
                   --directory ${cfg.savePath} \
                   --folder-structure "{:%Y/%m}" \
                   --username ${cfg.appleID}\
-                  --cookie-directory ~/cookies || status=$?
-                ping_check "$status"
-                exit "$status"
+                  --cookie-directory ~/cookies
               '';
               unitConfig = {
                 OnSuccess = "nextcloud-update-cache.service";
@@ -48,11 +46,11 @@
             }
           )
         )
-        config.services.icloudBackup.instances;
+        config.services.icloud-backup.instances;
 
     systemd.timers = 
       lib.mapAttrs' (name: cfg: lib.nameValuePair
-        ("icloudBackup-${name}")
+        ("icloud-backup-${name}")
         (
           {
             description = "Timer for iCloud backup for ${name}";
@@ -66,6 +64,6 @@
           }
         )
       )
-      config.services.icloudBackup.instances;
+      config.services.icloud-backup.instances;
   };
 }

@@ -1,5 +1,5 @@
 
-{ pkgs, config, globals, ... }:
+{ pkgs, config,   ... } :
 
 let
   desktopIP = config.globals.desktop.ip;

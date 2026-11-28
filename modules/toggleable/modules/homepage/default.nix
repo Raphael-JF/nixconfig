@@ -1,15 +1,18 @@
-{ config, globals, lib, pkgs, ... }:
+{ config,   lib, pkgs, ... }:
 
 let
   port = config.globals.ports.homepage;
   authPort = config.globals.ports.homepage-auth;
   authBackend = "http://127.0.0.1:${toString authPort}";
   python = pkgs.python3.withPackages (ps: with ps; [ argon2-cffi flask waitress ]);
+
+  checkedServices = lib.filterAttrs
+    (_: service: service.checkhealth)
+    config.globals.raph-services;
 in
 {
   imports  = [
     ./config-services
-    ./healthchecks.nix
   ];
 
   security.acme = {
@@ -136,11 +139,12 @@ in
     mode = "0400";
     content = ''
       HOMEPAGE_VAR_HEALTHCHECKS_API_KEY=${config.sops.placeholder."healthchecks-api-key"}
-      HOMEPAGE_VAR_HEALTHCHECKS_raph=${config.sops.placeholder."healthchecks-uuid-raph"}
-      HOMEPAGE_VAR_HEALTHCHECKS_valerie=${config.sops.placeholder."healthchecks-uuid-valerie"}
       HOMEPAGE_VAR_NEXTCLOUD_PASSWORD=${config.sops.placeholder."nextcloud-password"}
-    '';
-    restartUnits = [ "homepage-dashboard.service" ];
+
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _: 
+        "HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings ["-"] ["_"] name}=${config.sops.placeholder."healthchecks-uuid-${name}"}"
+      ) checkedServices)}
+'';    restartUnits = [ "homepage-dashboard.service" ];
   };
 
   systemd.services.homepage-dashboard.serviceConfig.EnvironmentFile = (

@@ -16,7 +16,7 @@
             } 
           )
         )
-        (config.services.icloudBackup.instances))
+        (config.services.icloud-backup.instances))
     //
     {
       raph.extraGroups = [ "icloudPhotos" ];

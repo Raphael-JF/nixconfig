@@ -1,18 +1,12 @@
 { lib, ... }:
 {
   imports = [
-    # ./init.nix
     ./backup.nix
     ./auth.nix
     ./users.nix
   ];
 
-  options.services.icloudBackup = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = "Enable iCloud backup service";
-    };
+  options.services.icloud-backup = {
     instances = lib.mkOption {
       type = lib.types.attrsOf (lib.types.submodule {
         options = {

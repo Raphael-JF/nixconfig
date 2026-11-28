@@ -34,14 +34,15 @@
       ndev = "nix develop --override-input nixpkgs path:${pkgs.path}";
     }
     // 
-    lib.listToAttrs (map (
-      name:
-      lib.nameValuePair "j-${name}"
-        "journalctl -u ${lib.escapeShellArg name}"
-    ) 
-    config.globals.raph-services);
-
-
+    lib.mkMerge (
+    lib.mapAttrsToList (name: _: {
+      "log-${name}"     = "journalctl -u ${name}.service";
+      "status-${name}"  = "systemctl status ${name}.service";
+      "start-${name}"   = "sudo systemctl start ${name}.service";
+      "stop-${name}"    = "sudo systemctl stop ${name}.service";
+      "restart-${name}" = "sudo systemctl restart ${name}.service";
+    }) config.globals.raph-services
+);
 
     promptInit = let
       promptColors = {

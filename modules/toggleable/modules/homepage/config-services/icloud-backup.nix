@@ -1,10 +1,7 @@
-{ config, lib, globals, ... }:
+{ config, lib,   ... }:
 
-let
-  icloud = config.services.icloudBackup;
-in
 {
-  services.homepage-dashboard.services = lib.mkIf (icloud.enable) [
+  services.homepage-dashboard.services = [
     {
       "Sauvegardes iCloud" = lib.mapAttrsToList (name: _: {
         ${name} = {
@@ -16,7 +13,7 @@ in
             uuid = "{{HOMEPAGE_VAR_HEALTHCHECKS_${name}}}";
           };
         };
-      }) icloud.instances;
+      }) config.globals.raph-services;
     }
   ];
 }
