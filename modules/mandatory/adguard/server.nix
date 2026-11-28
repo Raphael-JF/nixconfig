@@ -2,9 +2,6 @@
 {
   services.adguardhome = {
     enable = true;
-    host = "127.0.0.1";
-    port = globals.ports.adguard-frontend;
-
     openFirewall = false;
     mutableSettings = true;
 
@@ -22,6 +19,8 @@
           "1.0.0.1"
         ];
       };
+
+      http.address = "127.0.0.1:${globals.ports.adguard-frontend}";
 
       filtering = {
         protection_enabled = true;
