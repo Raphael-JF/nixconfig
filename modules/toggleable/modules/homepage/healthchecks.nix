@@ -1,6 +1,6 @@
 { config, lib, globals, ... }:
 let 
-  port = globals.ports.healthchecks;
+  port = config.globals.ports.healthchecks;
 in 
 {
 

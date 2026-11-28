@@ -1,7 +1,7 @@
-{ config, pkgs, globals, ... }:
+{ config, pkgs, config, ... }:
 
 let
-  desktopIP = globals.desktop.ip;
+  desktopIP = config.globals.desktop.ip;
 
   backupJob = pkgs.writeShellApplication {
     name = "server-btrbk-job";

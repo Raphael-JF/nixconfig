@@ -10,7 +10,7 @@ let
       TOKEN=$(cat "$CREDENTIALS_DIRECTORY/token")
 
       RESPONSE=$(curl -fsSL --get \
-        --data-urlencode "domains=${globals.server-url}" \
+        --data-urlencode "domains=${config.globals.server-url}" \
         --data-urlencode "token=$TOKEN" \
         --data-urlencode "ip=" \
         https://www.duckdns.org/update)

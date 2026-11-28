@@ -1,4 +1,4 @@
-{ hostname, pkgs, ... }:
+{ lib, config, hostname, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     eza
@@ -32,8 +32,16 @@
       "nixconfig-eval-desktop" = "nix eval --raw ~/nixconfig#nixosConfigurations.desktop.config.system.build.toplevel --show-trace" ;
       "nixconfig-eval-laptop" = "nix eval --raw ~/nixconfig#nixosConfigurations.laptop.config.system.build.toplevel --show-trace" ;
       ndev = "nix develop --override-input nixpkgs path:${pkgs.path}";
+    }
+    // 
+    lib.listToAttrs (map (
+      name:
+      lib.nameValuePair "j-${name}"
+        "journalctl -u ${lib.escapeShellArg name}"
+    ) 
+    config.globals.raph-services);
 
-    };
+
 
     promptInit = let
       promptColors = {

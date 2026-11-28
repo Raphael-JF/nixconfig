@@ -1,4 +1,4 @@
-{ inputs, globals, ... }:
+{ inputs, config, ... }:
 {
   imports = [
     inputs.recipiz.nixosModules.default
@@ -9,8 +9,8 @@
       enable = true;
 
       packageDirectory = "/var/lib/recipiz";
-      backendPort = globals.ports.recipiz-backend;
-      frontendUrl = "recipiz.${globals.server-url}";
+      backendPort = config.globals.ports.recipiz-backend;
+      frontendUrl = "recipiz.${config.globals.server-url}";
     };
   };
 }

@@ -2,7 +2,7 @@
 { pkgs, config, globals, ... }:
 
 let
-  desktopIP = globals.desktop.ip;
+  desktopIP = config.globals.desktop.ip;
   keyfile = config.sops.secrets.desktop-root.path;
 in
 {
@@ -12,7 +12,7 @@ in
     mode = "0400";
   };
   programs.ssh.knownHosts."desktop-initrd" = {
-    hostNames = [ "[${globals.desktop.ip}]:2222" ];
+    hostNames = [ "[${config.globals.desktop.ip}]:2222" ];
     publicKey = (builtins.readFile ../../../../public-ssh-keys/desktop-initrd.pub);
   };
 
@@ -38,7 +38,7 @@ in
         SSH_PORT=22
 
 
-        wakeonlan "${globals.desktop.mac}"
+        wakeonlan "${config.globals.desktop.mac}"
 
         echo "Booting desktop."
         echo "Waiting for desktop initrd SSH..."

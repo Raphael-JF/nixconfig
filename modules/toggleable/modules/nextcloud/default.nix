@@ -1,4 +1,4 @@
-{ config, pkgs, globals, options, ... }:
+{ config, pkgs, options, ... }:
 {
   imports = [ 
     ./nginx.nix
@@ -12,7 +12,7 @@
     services.nextcloud = {
       enable = true;
       package = pkgs.nextcloud35;
-      hostName = "files.${globals.server-url}";
+      hostName = "files.${config.globals.server-url}";
       https = true;      
       datadir = "/data/nextcloud";
       configureRedis = true; 

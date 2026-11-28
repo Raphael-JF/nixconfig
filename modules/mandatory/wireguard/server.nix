@@ -2,10 +2,10 @@
 
 
 let
-  laptop = globals.laptop;
+  laptop = config.globals.laptop;
 
-  homePort = globals.ports.wg-server-home;
-  server = globals.server;
+  homePort = config.globals.ports.wg-server-home;
+  server = config.globals.server;
 in
 {
   sops.secrets."wg-home-private" = {
@@ -37,7 +37,7 @@ in
 
   networking.nat = {
     enable = true;
-    externalInterface = "${globals.server.network-interface}";
+    externalInterface = "${config.globals.server.network-interface}";
     internalInterfaces = [ "wg-home" ];
     internalIPs = [ "10.100.0.0/24" ];
   };
@@ -47,7 +47,7 @@ in
 
     # Avec le backend nftables de NixOS
     extraForwardRules = ''
-      iifname "wg-home" oifname "${globals.server.network-interface}" accept
+      iifname "wg-home" oifname "${config.globals.server.network-interface}" accept
     '';
   };
 }

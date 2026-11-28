@@ -24,17 +24,13 @@
 outputs = { self, nixpkgs, ... }@inputs:
   let
     lib = nixpkgs.lib;
-    globals = import ./globals.nix {
-      inherit inputs;
-      lib = nixpkgs.lib;
-    };
     hosts = [ "server" "laptop" "desktop" ];
 
     mkHost = hostname: lib.nixosSystem {
       system = "x86_64-linux";
 
       specialArgs = {
-        inherit inputs hostname globals;
+        inherit inputs hostname;
 
         pkgs-opencode =
           inputs.nixpkgs-opencode.legacyPackages.x86_64-linux;

@@ -1,4 +1,4 @@
-{ pkgs, globals,... }:
+{ pkgs, config,... }:
 {  
   imports = [
     ./hardware-configuration.nix 
@@ -17,7 +17,7 @@
       fsType = "vfat";
     };
 
-    boot.initrd.luks.devices.cryptroot2.device = globals.desktop.luks-root-part;
+    boot.initrd.luks.devices.cryptroot2.device = config.globals.desktop.luks-root-part;
 
 
     swapDevices = [ ];

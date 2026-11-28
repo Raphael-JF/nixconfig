@@ -1,9 +1,9 @@
 { lib, config, globals, ... }:
 
 let
-  laptop = globals.laptop;
-  desktop  = globals.desktop;
-  gamingPort = globals.ports.wg-desktop-gaming;
+  laptop = config.globals.laptop;
+  desktop  = config.globals.desktop;
+  gamingPort = config.globals.ports.wg-desktop-gaming;
 in
 {
   sops.secrets."wg-gaming-private" = {

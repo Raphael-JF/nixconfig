@@ -1,4 +1,4 @@
-{ globals, ... }:
+{ config, ... }:
 {
   services.adguardhome = {
     enable = true;
@@ -7,8 +7,8 @@
 
     settings = {
       dns = {
-        bind_hosts = [ "${globals.server.wg-home-ip}" ];
-        port = globals.ports.adguard-backend;
+        bind_hosts = [ "${config.globals.server.wg-home-ip}" ];
+        port = config.globals.ports.adguard-backend;
 
         upstream_dns = [
           "https://dns.cloudflare.com/dns-query"
@@ -20,7 +20,7 @@
         ];
       };
 
-      http.address = "127.0.0.1:${globals.ports.adguard-frontend}";
+      http.address = "127.0.0.1:${config.globals.ports.adguard-frontend}";
 
       filtering = {
         protection_enabled = true;
@@ -37,8 +37,8 @@
   };
 
   networking.firewall.interfaces."wg-home" = {
-    allowedTCPPorts = [ globals.ports.adguard-backend ];
-    allowedUDPPorts = [ globals.ports.adguard-backend ];
+    allowedTCPPorts = [ config.globals.ports.adguard-backend ];
+    allowedUDPPorts = [ config.globals.ports.adguard-backend ];
   };
 
   systemd.services.adguardhome = {

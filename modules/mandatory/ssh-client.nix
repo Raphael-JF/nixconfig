@@ -1,4 +1,4 @@
-{ hostname, globals, ... }:
+{ hostname, config, ... }:
 {
   sops.secrets.ssh-client-key = {
       sopsFile = ../../secrets/ssh-keys-client.yaml;
@@ -31,7 +31,7 @@
         User git
 
       Host server 
-        HostName ${globals.server-url} 
+        HostName ${config.globals.server-url} 
         User raph
 
       Host laptop

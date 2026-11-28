@@ -1,6 +1,6 @@
-{ globals, ... }:
+{ config, ... }:
 {
-  services.nginx.virtualHosts."files.${globals.server-url}" = {
+  services.nginx.virtualHosts."files.${config.globals.server-url}" = {
     forceSSL = true;
     enableACME = true;
   };

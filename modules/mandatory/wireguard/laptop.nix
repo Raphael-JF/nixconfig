@@ -1,11 +1,11 @@
-{ config, lib, globals, ... }:
+{ config, lib, config, ... }:
 
 let
-  laptop = globals.laptop;
-  desktop = globals.desktop;
+  laptop = config.globals.laptop;
+  desktop = config.globals.desktop;
 
-  gamingPort = globals.ports.wg-desktop-gaming;
-  homePort = globals.ports.wg-server-home;
+  gamingPort = config.globals.ports.wg-desktop-gaming;
+  homePort = config.globals.ports.wg-server-home;
 
   desktopKey = lib.strings.trim (
     builtins.readFile ../../../secrets/wireguard-keys/desktop-gaming.pub
@@ -61,7 +61,7 @@ in
           };
 
           "wireguard-peer.${desktopKey}" = {
-            endpoint = "${globals.server-url}:${toString gamingPort}";
+            endpoint = "${config.globals.server-url}:${toString gamingPort}";
             "allowed-ips" = "${desktop.wg-gaming-ip}/32;";
             "persistent-keepalive" = 25;
           };
@@ -92,7 +92,7 @@ in
           };
 
           "wireguard-peer.${serverKey}" = {
-            endpoint = "${globals.server-url}:${toString homePort}";
+            endpoint = "${config.globals.server-url}:${toString homePort}";
             "allowed-ips" = "0.0.0.0/0;";
             "persistent-keepalive" = 25;
           };

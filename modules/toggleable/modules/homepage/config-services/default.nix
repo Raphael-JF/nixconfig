@@ -1,4 +1,4 @@
-{ globals, ...}:
+{ config, ...}:
 {
   imports = [ ./icloud-backup.nix ];
 
@@ -8,12 +8,12 @@
         {
           Nextcloud = {
             icon = "nextcloud.png";
-            href = "https://files.${globals.server-url}/apps/files/files";
+            href = "https://files.${config.globals.server-url}/apps/files/files";
             container = "nextcloud";
             description = "Stockage de fichiers cloud privé";
             widget = {
               type = "nextcloud";
-              url = "https://files.${globals.server-url}";
+              url = "https://files.${config.globals.server-url}";
               username = "raph";
               password = "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}";
               fields = [ "freespace" "numfiles" "numshares" ];
@@ -22,8 +22,8 @@
         }
         {
           Recettes = {
-            href = "https://recipiz.${globals.server-url}";
-            siteMonitor = "https://recipiz.${globals.server-url}";
+            href = "https://recipiz.${config.globals.server-url}";
+            siteMonitor = "https://recipiz.${config.globals.server-url}";
           };
         }
       ];

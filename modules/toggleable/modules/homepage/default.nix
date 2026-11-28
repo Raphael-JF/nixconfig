@@ -1,8 +1,8 @@
 { config, globals, lib, pkgs, ... }:
 
 let
-  port = globals.ports.homepage;
-  authPort = globals.ports.homepage-auth;
+  port = config.globals.ports.homepage;
+  authPort = config.globals.ports.homepage-auth;
   authBackend = "http://127.0.0.1:${toString authPort}";
   python = pkgs.python3.withPackages (ps: with ps; [ argon2-cffi flask waitress ]);
 in
@@ -26,7 +26,7 @@ in
     enable = true;
     listenPort = port;
     openFirewall = false;
-    allowedHosts = globals.server-url;
+    allowedHosts = config.globals.server-url;
 
     settings = {
       title = "Raph's Server";
@@ -38,7 +38,7 @@ in
       {
         Compte = [
           {
-            "Se déconnecter" = [ { href = "https://${globals.server-url}/logout"; } ];
+            "Se déconnecter" = [ { href = "https://${config.globals.server-url}/logout"; } ];
           }
         ];
       }
@@ -54,7 +54,7 @@ in
     description = "Homepage login and sessions";
     wantedBy = [ "multi-user.target" ];
     after = [ "sops-install-secrets.service" ];
-    environment.HOMEPAGE_PUBLIC_HOST = globals.server-url;
+    environment.HOMEPAGE_PUBLIC_HOST = config.globals.server-url;
     environment.HOMEPAGE_AUTH_PORT = toString authPort;
     serviceConfig = {
       ExecStart = "${python}/bin/python ${./homepage_auth.py}";
@@ -75,7 +75,7 @@ in
     appendHttpConfig = ''
       limit_req_zone $binary_remote_addr zone=homepage_login:1m rate=5r/m;
     '';
-    virtualHosts."${globals.server-url}" = {
+    virtualHosts."${config.globals.server-url}" = {
       enableACME = true;
       forceSSL = true;
 
@@ -125,8 +125,8 @@ in
   };
 
   networking.firewall.allowedTCPPorts = [
-    globals.ports.http 
-    globals.ports.https
+    config.globals.ports.http 
+    config.globals.ports.https
   ];
 
   sops.templates."homepage.env" = {
