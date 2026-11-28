@@ -87,7 +87,6 @@
   ];
   
   services.icloud-backup = {
-    enable = true;
     instances = {
       raph = {
         savePath = "/data/nextcloud/data/raph/files/Photos";

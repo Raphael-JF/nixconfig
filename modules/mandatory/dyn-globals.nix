@@ -42,23 +42,6 @@ in
         };
       });
     };
-
-    # raph-services = lib.mkOption {
-    #   default = {};
-    #   type = lib.types.attrsOf (lib.types.submodule {
-    #     options = {
-    #       registered = lib.mkOption {
-    #         type = lib.types.bool;
-    #         default = false;
-    #       };
-    #
-    #       healthcheck = lib.mkOption {
-    #         type = lib.types.nullOr lib.types.str;
-    #         default = null;
-    #       };
-    #     };
-    #   });
-    # };  
   };
 
   config.globals = {
@@ -98,9 +81,4 @@ in
 
     iphone.wg-home-ip = "10.100.0.3";
   };
-
-  config.assertions = lib.mapAttrsToList (name: service: {
-    assertion = service.registered;
-    message = "Raph's service '${name}' is not registered but you are trying to assign a healthcheck to it. Please register the service first.";
-  }) config.globals.raph-services;
 }

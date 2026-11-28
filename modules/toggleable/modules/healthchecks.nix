@@ -9,7 +9,7 @@ let
     status="$2"
 
     uuid=$(cat "/run/secrets/healthchecks-uuid-$service")
-    url="http://127.0.0.1:${port}/ping/$uuid"
+    url="http://127.0.0.1:${toString port}/ping/$uuid"
 
     case "$status" in
       start)
@@ -70,7 +70,7 @@ in
     };
   }) checkedServices;
 
-  raph-services.icloud-backup-raph.healthchecks = {
+  services.healthchecks = {
     enable = true;
     listenAddress = "127.0.0.1";
     port = port;

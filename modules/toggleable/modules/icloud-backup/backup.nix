@@ -11,7 +11,7 @@
         config.services.icloud-backup.instances
     );
 
-    config.raph-services = 
+    globals.raph-services = 
       lib.mapAttrs' (name: cfg: lib.nameValuePair
         ("icloud-backup-${name}")
         {
