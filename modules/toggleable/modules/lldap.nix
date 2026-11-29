@@ -57,7 +57,7 @@ in
     "d ${dataDir} 0700 lldap lldap -"
   ];
 
-   systemd.services.lldap = {
+  systemd.services.lldap = {
     unitConfig.RequiresMountsFor = dataDir;
 
     serviceConfig = {
