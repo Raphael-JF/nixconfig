@@ -92,6 +92,28 @@ in
 
       access_control = {
         default_policy = "deny";
+
+        rules = [
+          {
+            domain = [
+              domain
+              "*.${domain}"
+            ];
+
+            subject = [ "group:admins" ];
+            policy = "two_factor";
+          }
+          {
+            domain = "homeboard.${domain}";
+            subject = [ "group:homeboard" ];
+            policy = "one_factor";
+          }
+          {
+            domain = "recipiz.${domain}";
+            subject = [ "group:recipiz" ];
+            policy = "one_factor";
+          }
+        ];
       };
 
       regulation = {
