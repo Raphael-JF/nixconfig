@@ -37,10 +37,6 @@
 
     # Icloud photos inside nextcloud
     users.users."nextcloud".extraGroups = [ "icloudPhotos" ];
-
-
-
-    globals.raph-services.nextcloud-update-cache = {};
     
     systemd.services.nextcloud-update-cache = {
       description = "Update Nextcloud's file cache";

@@ -1,5 +1,8 @@
 {config, ...}:
 {
+  imports = [
+    ./options.nix
+  ];
   config.globals = {
     server-url = "raph-server.duckdns.org";
 

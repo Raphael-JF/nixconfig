@@ -4,7 +4,7 @@
     ./adguard
     ./bash.nix
     ./boot.nix  
-    ./dyn-globals.nix
+    ./dyn-globals
     ./locale.nix
     ./nix.nix
     ./networking.nix

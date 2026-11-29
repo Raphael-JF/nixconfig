@@ -1,22 +1,21 @@
 {lib, ...}:
 {
-  raph-services = lib.mkOption {
+  options.globals.raph-services = lib.mkOption {
     default = {};
 
     type = lib.types.attrsOf (lib.types.submodule {
       options = {
-        systemdUnit = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
-          default = null;
-          description = "Associated systemd unit";
-        };
 
         aliases = {
           enable = lib.mkEnableOption "Systemd shell aliases";
-        };
 
-        healthcheck = {
-          enable = lib.mkEnableOption "Healthchecks monitoring";
+          enableHealthcheck= lib.mkEnableOption "Healthchecks monitoring";
+
+          systemdUnit = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            description = "Associated systemd unit";
+          };
         };
 
         auth = {

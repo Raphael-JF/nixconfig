@@ -11,15 +11,6 @@
         config.services.icloud-backup.instances
     );
 
-    globals.raph-services = 
-      lib.mapAttrs' (name: cfg: lib.nameValuePair
-        ("icloud-backup-${name}")
-        {
-          healthchecks = true; # Enable healthchecks for this service if healthchecks is working
-        }
-      )
-      config.services.icloud-backup.instances;
-
     systemd.services =
       lib.mapAttrs' 
       (name: cfg: lib.nameValuePair

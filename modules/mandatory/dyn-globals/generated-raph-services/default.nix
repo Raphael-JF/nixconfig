@@ -5,7 +5,7 @@ let
 
   filters = {
     aliased-raph-services = s: s.aliases.enable;
-    checked-raph-services = s: s.healthcheck.enable;
+    checked-raph-services = s: s.aliases.enableHealthcheck;
     protected-raph-services = s: s.auth.enable;
   };
 in
@@ -19,9 +19,7 @@ in
     filters;
 
   config.globals.generated = lib.mapAttrs
-    (_: predicate: lib.filterAttrs
-      (_: service: predicate service)
-      services
-    )
+    (_: predicate:
+      lib.filterAttrs (_: service: predicate service) services)
     filters;
 }

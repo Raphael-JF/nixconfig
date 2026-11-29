@@ -110,7 +110,6 @@ in
   ];
 
 
-  globals.raph-services.backup-raid-standby = {};
 
   systemd.services.backup-raid-standby = {
     description = "Put backup HDDs in standby after boot";

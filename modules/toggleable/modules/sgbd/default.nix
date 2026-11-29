@@ -23,8 +23,6 @@
     "f /data/projet-sgbd/.deploy 0644 projet-sgbd projet-sgbd -"
   ];
 
-  globals.raph-services.sgbd-deploy = {};
-
   systemd.services.sgbd-deploy = {
     description = "Deploy SGBD website";
 

@@ -44,9 +44,6 @@ in
     };
   };
 
-  globals.raph-services.duckdns = {
-      healthchecks = true;
-  };
 
   systemd.timers.duckdns = {
     wantedBy = [ "timers.target" ];
