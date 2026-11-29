@@ -8,7 +8,10 @@ let
   user = "authelia-main";
 in
 {
-  imports = [ ./nginx.nix ];
+  imports = [ 
+    ./nginx.nix 
+    ./postgresql.nix
+  ];
   sops.secrets = lib.genAttrs [
     "authelia-ldap-password"
     "authelia-jwt-secret"
