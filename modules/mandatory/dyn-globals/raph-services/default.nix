@@ -23,7 +23,6 @@
     # server
     nextcloud-update-cache.aliases = {
       systemdUnit = "nextcloud-update-cache.service";
-      enableHealthcheck = true;
     };
 
     #server 
