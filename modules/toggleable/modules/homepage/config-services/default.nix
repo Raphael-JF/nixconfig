@@ -30,6 +30,17 @@
             siteMonitor = "https://recipiz.${config.globals.server-url}";
           };
         }
+        {
+          Adguard = { 
+            icon = "mdi-advertisements-off";
+            widget = {
+              type = "adguard";
+              url = "http://127.0.0.1:${toString config.globals.ports.adguard-frontend}";
+              # username = "admin";
+              # password = "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}";
+            };
+          };
+        }
       ];
     }
   ];

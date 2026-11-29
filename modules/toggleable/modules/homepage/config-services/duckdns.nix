@@ -6,7 +6,7 @@
       "Nom de domaine" = [
         {
           duckdns = {
-            icon = "mdi-camera";
+            icon = "mdi-domain";
             widget = {
               type = "healthchecks";
               url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}";
