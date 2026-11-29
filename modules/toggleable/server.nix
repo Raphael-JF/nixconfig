@@ -14,5 +14,6 @@
     ./modules/recipiz.nix
     ./modules/no-suspend.nix
     ./modules/healthchecks.nix
+    ./modules/lldap.nix
   ];
 }
