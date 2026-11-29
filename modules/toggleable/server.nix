@@ -7,6 +7,7 @@
     ./modules/nextcloud
     ./modules/duckdns
     ./modules/tv
+    ./modules/authelia
 
     ./modules/sgbd
 
