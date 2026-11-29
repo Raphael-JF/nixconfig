@@ -1,7 +1,8 @@
-{ config,   ... }:
+{ config, lib, ... }:
 
 {
-  services.homepage-dashboard.services = [
+  services.homepage-dashboard.services = lib.optional
+    (config.globals.generated.checked-raph-services ? duckdns)
     {
       "Nom de domaine" = [
         {
@@ -16,6 +17,5 @@
           };
         }
       ];
-    }
-  ];
+    };
 }

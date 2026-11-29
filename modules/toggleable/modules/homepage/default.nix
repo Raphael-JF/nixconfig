@@ -137,10 +137,11 @@ in
       HOMEPAGE_VAR_HEALTHCHECKS_API_KEY=${config.sops.placeholder."healthchecks-api-key"}
       HOMEPAGE_VAR_NEXTCLOUD_PASSWORD=${config.sops.placeholder."nextcloud-password"}
 
-      ${lib.concatStringsSep "\n" (lib.map (name: 
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _:
         "HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings ["-"] ["_"] name}=${config.sops.placeholder."healthchecks-uuid-${name}"}"
       ) config.globals.generated.checked-raph-services)}
-'';    restartUnits = [ "homepage-dashboard.service" ];
+    '';
+    restartUnits = [ "homepage-dashboard.service" ];
   };
 
   systemd.services.homepage-dashboard.serviceConfig.EnvironmentFile = (

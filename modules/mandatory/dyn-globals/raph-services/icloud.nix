@@ -8,12 +8,9 @@
       lib.nameValuePair name {
         aliases = {
           enable = true;
-          systemdUnit = "${name}.service";
-        };
-        healthcheck = {
-          enable = true;
+          enableHealthcheck = true;
           systemdUnit = "${name}.service";
         };
       })
-    (config.services.icloudBackup.instances);
+    (config.services.icloud-backup.instances or {});
 }

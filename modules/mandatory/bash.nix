@@ -1,4 +1,12 @@
 { lib, config, hostname, pkgs, ... }:
+let
+  aliasUnits = lib.mapAttrs
+    (name: s: if s.aliases.systemdUnit == null then "${name}.service" else s.aliases.systemdUnit)
+    config.globals.generated.aliased-raph-services;
+  localUnits = lib.filterAttrs
+    (_: unit: builtins.hasAttr (lib.removeSuffix ".service" unit) config.systemd.services)
+    aliasUnits;
+in
 {
   environment.systemPackages = with pkgs; [
     eza
@@ -8,7 +16,7 @@
   programs.bash = {
     enable = true;
 
-    shellAliases = lib. mkMerge ([{
+    shellAliases = lib.mkMerge ([{
       battery = "cat /sys/class/power_supply/BAT0/capacity";
       rebuild = "nh os switch ~/nixconfig -H ${hostname}";
 
@@ -33,15 +41,14 @@
       "nixconfig-eval-laptop" = "nix eval --raw ~/nixconfig#nixosConfigurations.laptop.config.system.build.toplevel --show-trace" ;
       ndev = "nix develop --override-input nixpkgs path:${pkgs.path}";
     }] ++
-    lib.mapAttrsToList (name: _: {
-      "log-${name}"     = "journalctl -u ${name}.service";
-      "status-${name}"  = "systemctl status ${name}.service";
-      "start-${name}"   = "sudo systemctl start ${name}.service";
-      "stop-${name}"    = "sudo systemctl stop ${name}.service";
-      "restart-${name}" = "sudo systemctl restart ${name}.service";
-    }) (lib.filterAttrs
-      (name: _: builtins.hasAttr name config.systemd.services)
-      config.globals.raph-services)
+    lib.mapAttrsToList (name: unit:
+      let target = lib.escapeShellArg unit; in {
+        "log-${name}"     = "journalctl -u ${target}";
+        "status-${name}"  = "systemctl status ${target}";
+        "start-${name}"   = "sudo systemctl start ${target}";
+        "stop-${name}"    = "sudo systemctl stop ${target}";
+        "restart-${name}" = "sudo systemctl restart ${target}";
+      }) localUnits
     );
 
     promptInit = let

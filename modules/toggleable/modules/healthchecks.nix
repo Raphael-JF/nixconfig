@@ -2,6 +2,8 @@
 let 
   port = config.globals.ports.healthchecks;
 
+  checked = config.globals.generated.checked-raph-services;
+
   pingScript = pkgs.writeShellScript "healthchecks-ping" ''
     set -eu
 
@@ -45,26 +47,29 @@ in
 
     "healthchecks-api-key" = {};
   } //
-  lib.listToAttrs (map (name:
+  lib.mapAttrs' (name: _:
     lib.nameValuePair "healthchecks-uuid-${name}" {
       owner = "healthchecks";
       group = "healthchecks";
       mode = "0400";
     }
-  ) config.globals.generated.checked-raph-services);
+  ) checked;
 
 
-  systemd.services = lib.genAttrs config.globals.generated.checked-raph-services (name: {
-    serviceConfig = {
-      ExecStartPre = lib.mkBefore [
-        "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} start"
-      ];
+  systemd.services = lib.mkMerge (lib.mapAttrsToList (name: s:
+    let unit = if s.aliases.systemdUnit == null then name else lib.removeSuffix ".service" s.aliases.systemdUnit;
+    in {
+      ${unit}.serviceConfig = {
+        ExecStartPre = lib.mkBefore [
+          "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} start"
+        ];
 
-      ExecStopPost = lib.mkAfter [
-        "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} \${SERVICE_RESULT}"
-      ];
-    };
-  });
+        ExecStopPost = lib.mkAfter [
+          "-+${pkgs.util-linux}/bin/runuser -u healthchecks -- ${pingScript} ${name} \${SERVICE_RESULT}"
+        ];
+      };
+    }
+  ) checked);
 
   services.healthchecks = {
     enable = true;

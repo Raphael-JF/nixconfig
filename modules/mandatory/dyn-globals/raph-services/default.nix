@@ -23,18 +23,18 @@
     # server
     nextcloud-update-cache.aliases = {
       systemdUnit = "nextcloud-update-cache.service";
-      healthcheck = true;
+      enableHealthcheck = true;
     };
 
     #server 
-    globals.raph-services.duckdns = {
+    duckdns.aliases = {
       enable = true;
       systemdUnit = "duckdns.service";
       enableHealthcheck = true;
     };
 
     #server 
-    globals.raph-services.sgbd-deploy = {
+    sgbd-deploy.aliases = {
       enable = true;
       systemdUnit = "sgbd-deploy.service";
     };
