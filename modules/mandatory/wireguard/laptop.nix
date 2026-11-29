@@ -1,4 +1,4 @@
-{ config, lib, config, ... }:
+{lib, config, ... }:
 
 let
   laptop = config.globals.laptop;
