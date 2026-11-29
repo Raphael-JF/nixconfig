@@ -55,8 +55,9 @@
 
   sops.secrets."adguard-doh-token" = {};
 
+
   sops.templates."adguard-doh-nginx.conf" = {
-    owner = "root";
+    owner = "nginx";
     mode = "0400";
     restartUnits = [ "nginx.service" ];
 
