@@ -14,6 +14,7 @@ in
   imports = [ 
     ./nginx.nix 
     ./postgresql.nix
+    ./headers.nix
   ];
   sops.secrets = lib.genAttrs [
     "authelia-ldap-password"
