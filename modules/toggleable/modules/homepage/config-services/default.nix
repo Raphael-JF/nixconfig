@@ -1,6 +1,10 @@
 { config, ...}:
 {
-  imports = [ ./icloud-backup.nix ];
+  imports = [ 
+    ./icloud-backup.nix 
+    ./duckdns.nix
+    ./server-btrbk.nix
+  ];
 
   services.homepage-dashboard.services = [
     { 

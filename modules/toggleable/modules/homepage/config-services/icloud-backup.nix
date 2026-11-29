@@ -12,7 +12,8 @@
             key = "{{HOMEPAGE_VAR_HEALTHCHECKS_API_KEY}}";
             uuid = "{{HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings [ "-" ] [ "_" ] name}}}";          };
         };
-      }) config.globals.generated.checked-raph-services;
+      }) (lib.filter (lib.hasPrefix "icloudBackup-")
+  config.globals.generated.checked-raph-services);
     }
   ];
 }
