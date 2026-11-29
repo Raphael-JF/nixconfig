@@ -103,7 +103,7 @@ in
             ];
 
             subject = [ "group:admins" ];
-            policy = "two_factor";
+            policy = "one_factor";
           }
         ] ++ lib.mapAttrsToList (_: service: {
           domain = service.auth.domain;

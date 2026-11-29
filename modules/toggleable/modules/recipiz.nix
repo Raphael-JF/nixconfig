@@ -51,7 +51,7 @@ in
       {
         inherit domain;
         subject = [ "group:admins" ];
-        policy = "two_factor";
+        policy = "one_factor";
       }
       {
         inherit domain;
