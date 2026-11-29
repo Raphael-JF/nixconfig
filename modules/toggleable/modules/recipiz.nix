@@ -12,11 +12,11 @@ let
     proxy_set_header X-Forwarded-For $remote_addr;
   '';
   publicReads = [
-    "^/api/recipes$"
-    "^/api/recipes/[0-9]+$"
-    "^/api/matchingRecipes$"
-    "^/api/matchingIngredients$"
-    "^/api/matchingTags$"
+    "^/api/recipes([?].*)?$"
+    "^/api/recipes/[0-9]+([?].*)?$"
+    "^/api/matchingRecipes([?].*)?$"
+    "^/api/matchingIngredients([?].*)?$"
+    "^/api/matchingTags([?].*)?$"
     "^/api/auth/logout$"
   ];
 in
