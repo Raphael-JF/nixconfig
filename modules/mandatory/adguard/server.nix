@@ -57,7 +57,8 @@
 
 
   sops.templates."adguard-doh-nginx.conf" = {
-    owner = "nginx";
+    owner = config.services.nginx.user;
+    group = config.services.nginx.group;
     mode = "0400";
     restartUnits = [ "nginx.service" ];
 
