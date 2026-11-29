@@ -5,6 +5,13 @@ let
   dataDir = "/data/lldap";
 in
 {
+  users.users.lldap = {
+    isSystemUser = true;
+    group = "lldap";
+  };
+
+  users.groups.lldap = {};
+
   sops.secrets = lib.genAttrs [
     "lldap-jwt-secret"
     "lldap-key-seed"
@@ -36,6 +43,8 @@ in
 
       ldap_user_pass_file =
         config.sops.secrets.lldap-admin-password.path;
+
+      force_ldap_user_pass_reset = "always";
     };
 
     environment = {
@@ -48,11 +57,17 @@ in
     "d ${dataDir} 0700 lldap lldap -"
   ];
 
-  systemd.services.lldap = {
+   systemd.services.lldap = {
     unitConfig.RequiresMountsFor = dataDir;
 
-    serviceConfig.ReadWritePaths = [
-      dataDir
-    ];
+    serviceConfig = {
+      DynamicUser = lib.mkForce false;
+      User = "lldap";
+      Group = "lldap";
+
+      ReadWritePaths = [
+        dataDir
+      ];
+    };
   };
 }
