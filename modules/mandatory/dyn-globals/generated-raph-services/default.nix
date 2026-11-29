@@ -6,7 +6,7 @@ let
   filters = {
     aliased-raph-services = s: s.aliases.enable;
     checked-raph-services = s: s.aliases.enableHealthcheck;
-    protected-raph-services = s: s.auth.enable;
+    protected-raph-services = s: s.auth.enable && s.auth.allowedGroups != [];
   };
 in
 {
