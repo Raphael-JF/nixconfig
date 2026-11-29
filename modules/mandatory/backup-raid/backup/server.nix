@@ -100,6 +100,10 @@ in
     };
   };
 
+  globals.raph-services.server-btrbk = {
+    healthchecks = true;
+  };
+
   systemd.services.server-btrbk = {
     description = "Backup /data to desktop RAID1";
 

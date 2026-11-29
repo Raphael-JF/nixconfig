@@ -19,6 +19,9 @@
 
   # work in progress
   # restart usbmuxd when an iPhone is connected to the system to avoid issues with iPhone enumeration
+    
+  globals.raph-services.usbmuxd-restart-on-iphone = {};
+
   systemd.services.usbmuxd-restart-on-iphone = {
     description = "Restart usbmuxd after iPhone USB enumeration";
     after = [ "usbmuxd.service" ];

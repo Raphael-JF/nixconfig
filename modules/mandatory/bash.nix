@@ -39,8 +39,10 @@
       "start-${name}"   = "sudo systemctl start ${name}.service";
       "stop-${name}"    = "sudo systemctl stop ${name}.service";
       "restart-${name}" = "sudo systemctl restart ${name}.service";
-    }) config.globals.raph-services
-);
+    }) (lib.filterAttrs
+      (name: _: builtins.hasAttr name config.systemd.services)
+      config.globals.raph-services)
+    );
 
     promptInit = let
       promptColors = {
