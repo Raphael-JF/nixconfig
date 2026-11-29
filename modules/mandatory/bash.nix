@@ -8,7 +8,7 @@
   programs.bash = {
     enable = true;
 
-    shellAliases = {
+    shellAliases = lib. mkMerge ([{
       battery = "cat /sys/class/power_supply/BAT0/capacity";
       rebuild = "nh os switch ~/nixconfig -H ${hostname}";
 
@@ -32,9 +32,7 @@
       "nixconfig-eval-desktop" = "nix eval --raw ~/nixconfig#nixosConfigurations.desktop.config.system.build.toplevel --show-trace" ;
       "nixconfig-eval-laptop" = "nix eval --raw ~/nixconfig#nixosConfigurations.laptop.config.system.build.toplevel --show-trace" ;
       ndev = "nix develop --override-input nixpkgs path:${pkgs.path}";
-    }
-    // 
-    lib.mkMerge (
+    }] ++
     lib.mapAttrsToList (name: _: {
       "log-${name}"     = "journalctl -u ${name}.service";
       "status-${name}"  = "systemctl status ${name}.service";
