@@ -6,7 +6,7 @@
       "Sauvegardes RAID" = [
         {
           server-btrbk = {
-            icon = "mdi-camera";
+            icon = "mdi-backup-restore";
             widget = {
               type = "healthchecks";
               url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}";
