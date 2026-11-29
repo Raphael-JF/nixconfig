@@ -1,16 +1,12 @@
 """Internal-only LLDAP broker. Never return credentials or upstream error details."""
-import hashlib
-import hmac
 import json
 import os
 import re
-import secrets
 import socketserver
 import subprocess
 import tempfile
 import time
 import urllib.request
-from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -18,11 +14,8 @@ SOCKET = "/run/recipiz-account-broker/broker.sock"
 CREDENTIALS = Path(os.environ["CREDENTIALS_DIRECTORY"])
 HTTP = os.environ["LLDAP_HTTP"]
 BASE = os.environ["LLDAP_BASE"]
-MAIL_FROM = os.environ.get("MAIL_FROM", "")
-CHALLENGES = {}
-LAST_SENT = {}
-GLOBAL_SENT = []
-CODE_KEY = secrets.token_bytes(32)
+GLOBAL_CREATED = []
+LAST_ATTEMPT = {}
 
 
 def post(path, body, token=None):
@@ -48,10 +41,6 @@ def graphql(t, query, variables=None):
     return response["data"]
 
 
-def digest(username, email, code):
-    return hmac.digest(CODE_KEY, (username + "\0" + email + "\0" + code).encode(), "sha256")
-
-
 def identity(body):
     username = body.get("username")
     if not isinstance(username, str) or not username or len(username) > 128:
@@ -64,55 +53,22 @@ def identity(body):
 
 
 def register(body):
-    if not MAIL_FROM:
-        return 503, {"error": "Inscription momentanément indisponible"}
-    username, email = body.get("username"), body.get("email")
+    username, password = body.get("username"), body.get("password")
     if not isinstance(username, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_.-]{2,29}", username):
         return 400, {"error": "Nom invalide (3–30 caractères minuscules)"}
-    if not isinstance(email, str) or len(email) > 254 or not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_{}|~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}", email):
-        return 400, {"error": "Adresse e-mail invalide"}
-    email = email.lower()
-    now = time.monotonic()
-    for key, val in list(CHALLENGES.items()):
-        if val[1] < now:
-            CHALLENGES.pop(key, None)
-    for key, val in list(LAST_SENT.items()):
-        if val + 600 < now:
-            LAST_SENT.pop(key, None)
-    GLOBAL_SENT[:] = [x for x in GLOBAL_SENT if x + 3600 > now]
-    action = body.get("action")
-    if action == "start":
-        if email in LAST_SENT or len(GLOBAL_SENT) >= 30 or len(CHALLENGES) >= 100:
-            return 429, {"error": "Veuillez réessayer plus tard"}
-        code = f"{secrets.randbelow(1000000):06d}"
-        msg = EmailMessage()
-        msg["From"], msg["To"], msg["Subject"] = MAIL_FROM, email, "Votre code Recipiz"
-        msg.set_content(f"Votre code Recipiz : {code}\nIl expire dans 10 minutes.")
-        LAST_SENT[email] = now
-        GLOBAL_SENT.append(now)
-        subprocess.run([os.environ["SENDMAIL"], "-t", "-i"], input=msg.as_bytes(),
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=10)
-        CHALLENGES[(username, email)] = (digest(username, email, code), now + 600, 0)
-        return 200, {"message": "Code envoyé"}
-    if action != "finish":
-        return 400, {"error": "Requête invalide"}
-    code, password = body.get("code"), body.get("password")
-    if not isinstance(code, str) or not re.fullmatch(r"[0-9]{6}", code):
-        return 400, {"error": "Code invalide"}
     if not isinstance(password, str) or not 12 <= len(password) <= 128 or "\0" in password or "\n" in password or "\r" in password:
         return 400, {"error": "Mot de passe invalide (12–128 caractères)"}
-    key = (username, email)
-    challenge = CHALLENGES.get(key)
-    if not challenge:
-        return 400, {"error": "Code invalide ou expiré"}
-    expected, expiry, attempts = challenge
-    if not hmac.compare_digest(expected, digest(username, email, code)):
-        if attempts >= 4:
-            CHALLENGES.pop(key, None)
-        else:
-            CHALLENGES[key] = (expected, expiry, attempts + 1)
-        return 400, {"error": "Code invalide ou expiré"}
-    CHALLENGES.pop(key, None)
+    # LLDAP expects a mail attribute. Use a reserved, non-deliverable domain.
+    email = username + "@recipiz.invalid"
+    now = time.monotonic()
+    GLOBAL_CREATED[:] = [x for x in GLOBAL_CREATED if x + 3600 > now]
+    for key, value in list(LAST_ATTEMPT.items()):
+        if value + 60 < now:
+            LAST_ATTEMPT.pop(key, None)
+    if len(GLOBAL_CREATED) >= 30 or username in LAST_ATTEMPT:
+        return 429, {"error": "Veuillez réessayer plus tard"}
+    GLOBAL_CREATED.append(now)
+    LAST_ATTEMPT[username] = now
     t = token(admin=True)
     groups = graphql(t, "{groups{id displayName}}")["groups"]
     group = next(g["id"] for g in groups if g["displayName"] == "recipiz")

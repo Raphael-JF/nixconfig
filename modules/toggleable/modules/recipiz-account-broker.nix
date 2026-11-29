@@ -2,21 +2,8 @@
 let
   user = "recipiz-account-broker";
   ports = config.globals.ports;
-  cfg = config.services.recipizRegistration;
 in
 {
-  options.services.recipizRegistration = {
-    mailFrom = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = "Verified sender address for public account registration. Null disables public registration.";
-    };
-    sendmail = lib.mkOption {
-      type = lib.types.str;
-      default = "/run/current-system/sw/bin/sendmail";
-      description = "Absolute path to a configured sendmail-compatible mail transport.";
-    };
-  };
   config = {
     users.users.${user} = {
       isSystemUser = true;
@@ -31,8 +18,6 @@ in
         LLDAP_HTTP = "http://127.0.0.1:${toString ports.lldap-web}";
         LLDAP_LDAP = "ldap://127.0.0.1:${toString ports.lldap-ldap}";
         LLDAP_BASE = "dc=raph,dc=local";
-        SENDMAIL = cfg.sendmail;
-        MAIL_FROM = if cfg.mailFrom == null then "" else cfg.mailFrom;
         LDAPPASSWD = "${pkgs.openldap}/bin/ldappasswd";
       };
       serviceConfig = {
