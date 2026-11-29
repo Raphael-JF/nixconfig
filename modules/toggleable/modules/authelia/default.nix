@@ -13,7 +13,6 @@ in
     ./nginx.nix 
     ./postgresql.nix
     ./headers.nix
-    ./oidc.nix
   ];
   sops.secrets = lib.genAttrs [
     "authelia-ldap-password"
