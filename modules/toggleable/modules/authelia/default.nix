@@ -6,9 +6,7 @@ let
   authDomain = "auth.${domain}";
   dataDir = "/data/authelia";
   user = "authelia-main";
-  protected = lib.filterAttrs
-    (_: s: s.auth.method == "proxy")
-    config.globals.generated.protected-raph-services;
+  protected = config.globals.generated.protected-raph-services;
 in
 {
   imports = [ 
