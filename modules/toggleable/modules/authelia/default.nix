@@ -6,6 +6,9 @@ let
   authDomain = "auth.${domain}";
   dataDir = "/data/authelia";
   user = "authelia-main";
+  protected = lib.filterAttrs
+    (_: s: s.auth.method == "proxy")
+    config.globals.generated.protected-raph-services;
 in
 {
   imports = [ 
@@ -103,19 +106,16 @@ in
             subject = [ "group:admins" ];
             policy = "two_factor";
           }
-          {
-            domain = "homeboard.${domain}";
-            subject = [ "group:homeboard" ];
-            policy = "one_factor";
-          }
-          {
-            domain = "recipiz.${domain}";
-            subject = [ "group:recipiz" ];
-            policy = "one_factor";
-          }
-        ];
-      };
+        ] ++ lib.mapAttrsToList (_: service: {
+          domain = service.auth.domain;
 
+          subject = map
+            (group: "group:${group}")
+            service.auth.allowedGroups;
+
+          policy = "one_factor";
+        }) protected;
+      };
       regulation = {
         max_retries = 5;
         find_time = "2m";

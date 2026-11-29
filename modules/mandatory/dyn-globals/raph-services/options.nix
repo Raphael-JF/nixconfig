@@ -26,11 +26,6 @@
             default = null;
           };
 
-          method = lib.mkOption {
-            type = lib.types.enum [ "proxy" "oidc" ];
-            default = "proxy";
-          };
-
           allowedGroups = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [ "admins" ];

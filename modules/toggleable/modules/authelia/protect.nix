@@ -12,6 +12,7 @@ in
 
     extraConfig = ''
       internal;
+      auth_request off;
 
       proxy_pass_request_body off;
       proxy_set_header Content-Length "";
@@ -23,6 +24,7 @@ in
   };
 
   locations."/".extraConfig = ''
+    auth_request /internal/authelia/authz;
     auth_request /internal/authelia/authz;
 
     auth_request_set $auth_user $upstream_http_remote_user;
