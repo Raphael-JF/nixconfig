@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795986555,
-        "narHash": "sha256-7zDCVpqD3eQZPDqMGPM4YDk2WDGfC/d9HAeL0N95QRw=",
+        "lastModified": 1795998017,
+        "narHash": "sha256-WkEvu3wuRzRxkP76H+3SBY9YAJBYYgZvbLd763rpcOs=",
         "owner": "Raphael-JF",
         "repo": "Recipiz",
-        "rev": "1c29f73b2bf11c16afa00e7f066e555366a4c74a",
+        "rev": "512947fe27056be72a0bd783727a644354f8c293",
         "type": "github"
       },
       "original": {
