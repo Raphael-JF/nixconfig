@@ -14,7 +14,7 @@ in
       extraConfig = ''
         auth_request /internal/authelia/authz;
         error_page 401 =302 $auth_redirect;
-        error_page 403 =302 https://recipiz.${domain}/;
+        error_page 403 =302 https://auth.${domain}/authenticated;
         add_header Cache-Control "no-store" always;
       '';
     };
