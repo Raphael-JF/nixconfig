@@ -48,7 +48,7 @@ in
       {
         Compte = [
           {
-            "Se déconnecter" = [ { href = "https://${config.globals.server-url}/logout"; } ];
+            "Se déconnecter" = [ { href = "https://auth.${config.globals.server-url}/logout"; } ];
           }
         ];
       }
