@@ -1,4 +1,4 @@
-{...}:
+{ config, ...}:
 {
   imports = [
     ./options.nix
@@ -36,6 +36,13 @@
     sgbd-deploy.aliases = {
       enable = true;
       systemdUnit = "sgbd-deploy.service";
+    };
+
+    #server
+    homepage.auth = {
+      enable = true;
+      domain = config.globals.server-url;
+      allowedGroups = [ "admins" ];
     };
 
   };

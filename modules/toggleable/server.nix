@@ -12,7 +12,7 @@
     ./modules/sgbd
 
     ./modules/postgresql.nix
-    ./modules/recipiz.nix
+    ./modules/recipiz
     ./modules/no-suspend.nix
     ./modules/healthchecks.nix
     ./modules/lldap.nix

@@ -2,7 +2,7 @@
 let
   domain = config.services.recipiz.frontendUrl;
   backend = "http://127.0.0.1:${toString config.services.recipiz.backendPort}";
-  auth = import ./authelia/protect.nix { inherit config; };
+  auth = import ../authelia/protect.nix { inherit config; };
   identity = ''
     proxy_set_header Remote-User $auth_user;
     proxy_set_header Remote-Groups $auth_groups;
@@ -23,7 +23,6 @@ in
 {
   imports = [
     inputs.recipiz.nixosModules.default
-    ./postgresql.nix
     ./recipiz-account-broker.nix
   ];
   config = {
