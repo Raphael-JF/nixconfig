@@ -17,6 +17,9 @@
     recipiz.url = "github:Raphael-JF/Recipiz";
     recipiz.inputs.nixpkgs.follows = "nixpkgs";
 
+    auth-backend.url = "github:Raphael-JF/auth-backend";
+    auth-backend.inputs.nixpkgs.follows = "nixpkgs";
+
     sopsNix.url = "github:Mic92/sops-nix";
     sopsNix.inputs.nixpkgs.follows = "nixpkgs";
   };

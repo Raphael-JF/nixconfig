@@ -30,6 +30,18 @@
             type = lib.types.listOf lib.types.str;
             default = [ "admins" ];
           };
+          upstream = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+          };
+
+          authMode = lib.mkOption {
+            type = lib.types.enum [
+              "required"
+              "optional"
+            ];
+            default = "required";
+          };
         };
 
         # homeboard = {
