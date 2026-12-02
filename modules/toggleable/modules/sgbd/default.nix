@@ -26,7 +26,7 @@
   systemd.services.sgbd-deploy = {
     description = "Deploy SGBD website";
 
-    path = [ pkgs.openssh ];
+    path = [ pkgs.openssh pkgs.rsync ];
 
     unitConfig.RequiresMountsFor = [ "/data" ];
 
@@ -37,7 +37,19 @@
     };
 
     script = ''
-      sftp -b - -J enseirb rjontef@rjontef.zzz.bordeaux-inp.fr <<EOF
+      set -eu
+
+      # Stage the website on a machine inside the school's network.
+      remote_dir="$(ssh -o BatchMode=yes almapedago 'mktemp -d /tmp/sgbd-deploy.XXXXXXXXXX')"
+      cleanup() {
+        ssh -o BatchMode=yes almapedago "rm -rf -- '$remote_dir'" || true
+      }
+      trap cleanup EXIT
+
+      rsync -a -e "ssh -o BatchMode=yes" ./ "almapedago:$remote_dir/"
+
+      # Resolve the SFTP hostname and connect from inside the school.
+      ssh -o BatchMode=yes almapedago "cd '$remote_dir' && sftp -o BatchMode=yes -b - rjontef@rjontef.zzz.bordeaux-inp.fr" <<'EOF'
       cd data/www
       put -R *
       EOF
