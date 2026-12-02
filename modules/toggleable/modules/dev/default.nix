@@ -30,6 +30,9 @@
       pkgs.plantuml
       pkgs.graphviz
       pkgs.inkscape
+
+
+      pkgs.postgresql
     ];
   };
 }
