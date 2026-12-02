@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "auth-backend": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796140873,
+        "narHash": "sha256-eVobJ5XZEwuD6QIuLbAfeLzsfWXwSEZ5xUDzHLiLb4A=",
+        "owner": "Raphael-JF",
+        "repo": "auth-backend",
+        "rev": "0abbe62f3916b6ead69e2299c2422c7494203767",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Raphael-JF",
+        "repo": "auth-backend",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -110,6 +130,7 @@
     },
     "root": {
       "inputs": {
+        "auth-backend": "auth-backend",
         "disko": "disko",
         "latexTemplates": "latexTemplates",
         "myNvim": "myNvim",
