@@ -17,5 +17,6 @@
     parted
     compsize
     cryptsetup
+    jq
   ];
 }

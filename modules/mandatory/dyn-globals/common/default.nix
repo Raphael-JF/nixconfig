@@ -16,7 +16,7 @@
       lldap-ldap = 3890;
       healthchecks = 8000;
       homepage = 8082;
-      auth-bakcend = 8090;
+      auth-backend = 8090;
       authelia = 9091;
       lldap-web = 17170;
       wg-server-home = 51820;
