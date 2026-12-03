@@ -1,9 +1,11 @@
 { lib, config, ... }:
 
 let
-  protectedDomains = lib.mapAttrsToList
-    (_: s: s.auth.domain)
-    config.globals.generated.protected-raph-services;
+ protectedDomains = lib.mapAttrsToList
+  (_: s: s.auth.domain)
+  (lib.filterAttrs
+    (_: s: s.auth.upstream == null)
+    config.globals.generated.protected-raph-services);
 
   identityHeaders = ''
     proxy_set_header Remote-User $auth_user;

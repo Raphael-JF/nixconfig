@@ -13,7 +13,6 @@ in
     ./nginx.nix 
     ./postgresql.nix
     ./headers.nix
-    ./welcome.nix
   ];
   sops.secrets = lib.genAttrs [
     "authelia-ldap-password"
@@ -80,7 +79,7 @@ in
           {
             inherit domain;
             authelia_url = "https://${authDomain}";
-            default_redirection_url = "https://${domain}/welcome";
+            default_redirection_url = "https://${authDomain}/authenticated";
           }
         ];
       };

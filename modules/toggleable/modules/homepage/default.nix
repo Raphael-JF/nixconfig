@@ -13,24 +13,6 @@ in
     defaults.email = "raphaeljontef@hotmail.com";
   };
 
-  services.nginx = {
-    enable = true;
-
-    virtualHosts."${config.globals.server-url}" = {
-      enableACME = true;
-      forceSSL = true;
-
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:${toString port}";
-        recommendedProxySettings = true;
-
-        extraConfig = ''
-          proxy_set_header Cookie "";
-          add_header Cache-Control "private, no-store" always;
-        '';
-      };
-    };
-  };
 
   services.homepage-dashboard = {
     enable = true;
@@ -48,7 +30,9 @@ in
       {
         Compte = [
           {
-            "Se déconnecter" = [ { href = "https://auth.${config.globals.server-url}/logout"; } ];
+            "Se déconnecter" = [
+              { href = "/_auth/logout"; }
+            ];
           }
         ];
       }

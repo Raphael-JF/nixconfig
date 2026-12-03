@@ -4,7 +4,9 @@ let
   domain = config.globals.server-url;
   port = config.globals.ports.authelia;
 
-  protected = config.globals.generated.protected-raph-services;
+  protected = lib.filterAttrs
+    (_: service: service.auth.upstream == null)
+    config.globals.generated.protected-raph-services;
 
 
   protect = import ./protect.nix { inherit config; };
