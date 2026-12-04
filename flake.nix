@@ -14,7 +14,7 @@
     latexTemplates.url = "github:Raphael-JF/Latex-templates"; 
     latexTemplates.inputs.nixpkgs.follows = "nixpkgs";
    
-    recipiz.url = "github:Raphael-JF/Recipiz/auth-gateway-integration";
+    recipiz.url = "github:Raphael-JF/Recipiz";
     recipiz.inputs.nixpkgs.follows = "nixpkgs";
 
     auth-backend.url = "github:Raphael-JF/auth-backend";
