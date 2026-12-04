@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796412623,
-        "narHash": "sha256-T7/4OFZA1qB3zjVtDo20UdyRloMCGtFHwKm5MckLvoo=",
+        "lastModified": 1796419474,
+        "narHash": "sha256-subze32/uqug/CAFeIPaRLij7wzEh1SzFe5Bj5bCxKE=",
         "owner": "Raphael-JF",
         "repo": "auth-backend",
-        "rev": "7bb4d0f10f2bac3213e5622f56f625b4247ef212",
+        "rev": "e83b839776407a9b039d54b2d99547928c5043aa",
         "type": "github"
       },
       "original": {
