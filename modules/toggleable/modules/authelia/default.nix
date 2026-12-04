@@ -100,7 +100,7 @@ in
           {
             inherit domain;
             authelia_url = "https://${authDomain}";
-            default_redirection_url = "https://${authDomain}/authenticated";
+            default_redirection_url = "https://${domain}";
           }
         ];
       };
