@@ -12,6 +12,7 @@
       http = 80;
       https = 443;
       recipiz-backend = 3000;
+      recipiz-frontend = 3001;
       adguard-frontend = 3003;
       lldap-ldap = 3890;
       healthchecks = 8000;

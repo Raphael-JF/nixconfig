@@ -52,5 +52,17 @@
       authMode = "required";
     };
 
+    recipiz.auth = {
+      enable = true;
+
+      domain = "recipiz.${config.globals.server-url}";
+
+      upstream =
+        "http://127.0.0.1:${toString config.globals.ports.recipiz-frontend}";
+
+      allowedGroups = [ "admins" "recipiz" ];
+
+      authMode = "optional";
+    };
   };
 }
