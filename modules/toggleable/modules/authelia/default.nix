@@ -49,8 +49,24 @@ in
       theme = "auto";
       default_2fa_method = "totp";
 
-      server.address =
-        "tcp://127.0.0.1:${toString ports.authelia}/";
+      server = {
+        address = "tcp://127.0.0.1:${toString ports.authelia}/";
+        endpoints.authz."forward-auth" = {
+          implementation = "ForwardAuth";
+
+          authn_strategies = [
+            { name = "CookieSession"; }
+          ];
+
+          headers = {
+            "Remote-User".user_attribute = "username";
+            "Remote-Groups".user_attribute = "groups";
+            "Remote-Name".user_attribute = "display_name";
+            "Remote-Email".user_attribute = "email";
+            "Remote-UUID".user_attribute = "ldap_uuid";
+          };
+        };
+      };
 
       log.level = "info";
 
@@ -65,6 +81,11 @@ in
 
           base_dn = "dc=raph,dc=local";
           user = "uid=authelia,ou=people,dc=raph,dc=local";
+          attributes.extra.entryUUID = {
+            name = "ldap_uuid";
+            multi_valued = false;
+            value_type = "string";
+          };
         };
       };
 
