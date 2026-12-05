@@ -13,7 +13,7 @@
     };
 
     fileSystems."/boot" = {
-      device = "/dev/disk/by-uuid/A415-A72A";
+      device = "/dev/disk/by-uuid/2057-124B";
       fsType = "vfat";
     };
 
