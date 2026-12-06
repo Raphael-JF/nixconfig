@@ -64,13 +64,13 @@ in
             "private-key-flags" = 0;
           };
 
-          wireguard-peer.${desktopKey} = {
+          "wireguard-peer.${desktopKey}" = {
             endpoint = "${config.globals.server-url}:${toString gamingPort}";
             "allowed-ips" = "${desktop.wg-gaming-ip}/32;";
             "persistent-keepalive" = 25;
           };
           
-          wireguard-peer.${desktopWindowsKey} = {
+          "wireguard-peer.${desktopWindowsKey}" = {
             endpoint = "${config.globals.server-url}:${toString gamingPort}";
             "allowed-ips" = "${desktop.wg-gaming-windows-ip}/32;";
             "persistent-keepalive" = 25;
