@@ -16,10 +16,12 @@
       adguard-frontend = 3003;
       lldap-ldap = 3890;
       healthchecks = 8000;
+      qbittorrent-frontend = 8010;
       homepage = 8082;
       auth-backend = 8090;
       authelia = 9091;
       lldap-web = 17170;
+      qbittorrent-torrenting = 51413;
       wg-server-home = 51820;
       wg-desktop-gaming = 51821;
     };
