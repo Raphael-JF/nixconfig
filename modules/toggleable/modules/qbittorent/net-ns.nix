@@ -1,10 +1,10 @@
 { config, pkgs, ... }:
 
 {
-  sops.secrets."wireguard/wg-torrent.conf" = {
+  sops.secrets."wireguard/torrent" = {
     sopsFile = ../../../../secrets/airvpn.conf.enc;
     format = "binary";
-    path = "/run/secrets/wireguard/torrent";
+    path = "/run/secrets/wireguard/wg-torrent.conf";
   };
 
   systemd.services.torrent-namespace = {
@@ -30,7 +30,7 @@
 
       if ! ip -n torrent link show wg-torrent >/dev/null 2>&1; then
         ip netns exec torrent \
-          wg-quick up ${config.sops.secrets."wireguard/wg-torrent.conf".path}
+          wg-quick up ${config.sops.secrets."wireguard/torrent".path}
       fi
     '';
   };
