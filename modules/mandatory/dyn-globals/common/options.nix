@@ -16,6 +16,7 @@ in
       mac = stringOption;
       luks-root-part = stringOption;
       wg-gaming-ip = stringOption;
+      wg-gaming-windows-ip = stringOption;
     };
 
     server = {

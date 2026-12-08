@@ -31,6 +31,7 @@
       mac = "18:c0:4d:a3:ec:41";
       luks-root-part = "/dev/disk/by-uuid/44744f5c-5d80-4334-adfb-320cd4ecbda6";
       wg-gaming-ip = "10.101.0.1";
+      wg-gaming-windows-ip = "10.101.0.254";
     };
 
     server = {

@@ -11,6 +11,10 @@ let
     builtins.readFile ../../../secrets/wireguard-keys/desktop-gaming.pub
   );
 
+  desktopWindowsKey = lib.strings.trim (
+    builtins.readFile ../../../secrets/wireguard-keys/desktop-gaming-windows.pub
+  );
+
   serverKey = lib.strings.trim (
     builtins.readFile ../../../secrets/wireguard-keys/server-home.pub
   );
@@ -63,6 +67,12 @@ in
           "wireguard-peer.${desktopKey}" = {
             endpoint = "${config.globals.server-url}:${toString gamingPort}";
             "allowed-ips" = "${desktop.wg-gaming-ip}/32;";
+            "persistent-keepalive" = 25;
+          };
+          
+          "wireguard-peer.${desktopWindowsKey}" = {
+            endpoint = "${config.globals.server-url}:${toString gamingPort}";
+            "allowed-ips" = "${desktop.wg-gaming-windows-ip}/32;";
             "persistent-keepalive" = 25;
           };
 
