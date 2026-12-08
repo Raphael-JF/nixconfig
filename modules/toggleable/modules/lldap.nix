@@ -34,7 +34,7 @@ in
       http_url = "http://localhost:${toString ports.lldap-web}";
 
       ldap_base_dn = "dc=raph,dc=local";
-      ldap_user_dn = "admin";
+      ldap_user_dn = "raph";
 
       database_url = "sqlite://${dataDir}/users.db?mode=rwc";
 
