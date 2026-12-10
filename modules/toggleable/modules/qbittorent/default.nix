@@ -1,4 +1,4 @@
-{config, ...}:
+{config,lib, ...}:
 let ports = config.globals.ports;
   in
 {
@@ -19,6 +19,26 @@ let ports = config.globals.ports;
     enable = true;
     allowedTCPPorts = [ ports.qbittorrent-torrenting ];
     allowedUDPPorts = [ ports.qbittorrent-torrenting ];
+  };
+  
+  networking.nat = {
+    enable = true;
+    externalInterface = "${config.globals.server.network-interface}";
+
+    internalInterfaces = [
+      "veth-host"
+    ];
+
+    internalIPs = [
+      "10.200.0.0/30"
+    ];
+  };
+
+  networking.firewall = {
+
+  extraForwardRules = lib.mkAfter ''
+    iifname "veth-host" oifname "${config.globals.server.network-interface}" accept
+  '';
   };
 
 }
