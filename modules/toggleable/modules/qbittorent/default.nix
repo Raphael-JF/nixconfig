@@ -16,24 +16,5 @@ let ports = config.globals.ports;
     group = "qbittorrent";
   };
 
-  networking.nat = {
-    enable = true;
-    externalInterface = "${config.globals.server.network-interface}";
-
-    internalInterfaces = [
-      "veth-host"
-    ];
-
-    internalIPs = [
-      "10.200.0.0/30"
-    ];
-  };
-
-  networking.firewall = {
-
-  extraForwardRules = lib.mkAfter ''
-    iifname "veth-host" oifname "${config.globals.server.network-interface}" accept
-  '';
-  };
 
 }
