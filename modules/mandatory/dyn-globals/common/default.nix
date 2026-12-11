@@ -20,6 +20,7 @@
       homepage = 8082;
       auth-backend = 8090;
       authelia = 9091;
+      jackett = 9117;
       lldap-web = 17170;
       qbittorrent-torrenting = 46777; # must be the same as the port in airvpn
       wg-server-home = 51820;

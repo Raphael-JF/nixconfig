@@ -5,6 +5,7 @@ let ports = config.globals.ports;
 
   imports = [
     ./net-ns.nix
+    ./jackett.nix
   ];
 
 
