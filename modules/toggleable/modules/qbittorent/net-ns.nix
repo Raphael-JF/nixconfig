@@ -65,11 +65,13 @@
   systemd.services.qbittorrent = {
     requires = [ "torrent-namespace.service" ];
     after = [ "torrent-namespace.service" ];
-    BindReadOnlyPaths = [
-      "/etc/netns/torrent/resolv.conf:/etc/resolv.conf"
-      "/var/empty:/run/nscd"
-    ];
 
-    serviceConfig.NetworkNamespacePath = "/run/netns/torrent";
+    serviceConfig = {
+      NetworkNamespacePath = "/run/netns/torrent";
+      BindReadOnlyPaths = [
+        "/etc/netns/torrent/resolv.conf:/etc/resolv.conf"
+        "/var/empty:/run/nscd"
+      ];
+    };
   };
 }
