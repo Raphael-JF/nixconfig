@@ -6,6 +6,8 @@ let ports = config.globals.ports;
   imports = [
     ./net-ns.nix
   ];
+
+
   services.qbittorrent = {
     enable = true;
     openFirewall = true;

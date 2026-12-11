@@ -8,6 +8,7 @@
     path = "/run/secrets/wireguard/wg-torrent.conf";
   };
 
+
   systemd.services.torrent-namespace = {
     description = "Create torrent network namespace";
 
@@ -59,9 +60,15 @@
     '';
   };
 
+  environment.etc."netns/torrent/resolv.conf".text = "nameserver 10.128.0.1\n";
+
   systemd.services.qbittorrent = {
     requires = [ "torrent-namespace.service" ];
     after = [ "torrent-namespace.service" ];
+    BindReadOnlyPaths = [
+      "/etc/netns/torrent/resolv.conf:/etc/resolv.conf"
+      "/var/empty:/run/nscd"
+    ];
 
     serviceConfig.NetworkNamespacePath = "/run/netns/torrent";
   };
