@@ -40,7 +40,7 @@
     peers = [{
       publicKey = "PyLCXAQT8KkM4T+dUsOQfn+Ub3pGxfGlxkIApuig+hk=";
       presharedKeyFile = config.sops.secrets."wireguard/torrent-psk".path;
-      endpoint = "gp3.vpn.airdns.org:1637";   # ← le nom d'hôte de ton ancien .conf
+      endpoint = "gb3.vpn.airdns.org:1637";   # ← le nom d'hôte de ton ancien .conf
       allowedIPs = [ "0.0.0.0/0" "::/0" ];
       persistentKeepalive = 15;
     }];
