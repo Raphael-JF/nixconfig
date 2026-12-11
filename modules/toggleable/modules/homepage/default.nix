@@ -63,6 +63,8 @@ in
       ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _:
         "HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings ["-"] ["_"] name}=${config.sops.placeholder."healthchecks-uuid-${name}"}"
       ) config.globals.generated.checked-raph-services)}
+
+      HOMEPAGE_VAR_QBITTORRENT_API_KEY=${config.sops.placeholder."qbittorrent-api-key"}
     '';
     restartUnits = [ "homepage-dashboard.service" ];
   };

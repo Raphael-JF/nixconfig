@@ -52,6 +52,7 @@
       authMode = "required";
     };
 
+    #server
     recipiz.auth = {
       enable = true;
 
@@ -63,6 +64,21 @@
       allowedGroups = [ "admins" "recipiz" ];
 
       authMode = "optional";
+    };
+
+
+    #server
+    qbittorrent.auth = {
+      enable = true;
+
+      domain = "qbittorrent.${config.globals.server-url}";
+
+      upstream =
+        "http://10.200.0.2:${toString config.globals.ports.qbittorrent-frontend}";
+
+      allowedGroups = [ "admins" ];
+
+      authMode = "required";
     };
   };
 }
