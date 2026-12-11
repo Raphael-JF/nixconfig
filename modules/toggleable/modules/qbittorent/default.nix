@@ -10,19 +10,12 @@ let ports = config.globals.ports;
 
   services.qbittorrent = {
     enable = true;
-    openFirewall = true;
     webuiPort = ports.qbittorrent-frontend;
     torrentingPort = ports.qbittorrent-torrenting;
     user = "qbittorrent";
     group = "qbittorrent";
   };
 
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [ ports.qbittorrent-torrenting ];
-    allowedUDPPorts = [ ports.qbittorrent-torrenting ];
-  };
-  
   networking.nat = {
     enable = true;
     externalInterface = "${config.globals.server.network-interface}";
