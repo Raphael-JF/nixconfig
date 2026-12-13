@@ -14,6 +14,8 @@
       group = "nextcloud";
       mode = "0400";
     };
+    
+    sops.secrets.nextcloud-password = {};
 
     systemd.tmpfiles.rules = [
         "d /data/nextcloud/nextcloud 0755 nextcloud nextcloud -"
