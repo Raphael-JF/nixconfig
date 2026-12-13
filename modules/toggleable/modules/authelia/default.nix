@@ -14,6 +14,7 @@ in
     ./postgresql.nix
     ./headers.nix
     ./secrets.nix
+    ./oidc.nix
   ];
 
   services.authelia.instances.main = {

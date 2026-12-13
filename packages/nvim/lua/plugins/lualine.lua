@@ -85,9 +85,9 @@ require("lualine").setup({
     -- centre
     lualine_c = {
       "%=",
-     {
+      {
         function()
-          return os.date(" %H:%M")
+          return vim.fn.expand("%:~")
         end,
       },
     },    -- droite

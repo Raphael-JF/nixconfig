@@ -21,10 +21,10 @@ in
   });
 
   services.authelia.instances.main.secrets = {
-    jwtSecretFile = secrets.jwtSecretFile;
-    oidcIssuerPrivateKeyFile = secrets.oidcIssuerPrivateKeyFile;
-    oidcHmacSecretFile = secrets.oidcHmacSecretFile;
-    sessionSecretFile = secrets.sessionSecretFile;
-    storageEncryptionKeyFile = secrets.storageEncryptionKeyFile;
+    jwtSecretFile = secrets.jwtSecretFile.path;
+    oidcIssuerPrivateKeyFile = secrets.oidcIssuerPrivateKeyFile.path;
+    oidcHmacSecretFile = secrets.oidcHmacSecretFile.path;
+    sessionSecretFile = secrets.sessionSecretFile.path;
+    storageEncryptionKeyFile = secrets.storageEncryptionKeyFile.path;
   };
 }

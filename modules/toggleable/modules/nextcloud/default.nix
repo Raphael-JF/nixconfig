@@ -7,7 +7,13 @@
   ];
   config =
   {
-    sops.secrets.nextcloud-password = {};
+    sops.secrets.nextcloud-oidc-client-secret = {
+      sopsFile = ./secrets.yaml;
+      key = "nextcloud-oidc-client-secret";
+      owner = "nextcloud";
+      group = "nextcloud";
+      mode = "0400";
+    };
 
     services.nextcloud = {
       enable = true;
