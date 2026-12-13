@@ -13,32 +13,12 @@ in
     ./nginx.nix 
     ./postgresql.nix
     ./headers.nix
+    ./secrets.nix
   ];
-  sops.secrets = lib.genAttrs [
-    "authelia-ldap-password"
-    "authelia-jwt-secret"
-    "authelia-session-secret"
-    "authelia-storage-encryption-key"
-  ] (_: {
-    owner = user;
-    group = user;
-    mode = "0400";
-    restartUnits = [ "authelia-main.service" ];
-  });
 
   services.authelia.instances.main = {
     enable = true;
 
-    secrets = {
-      jwtSecretFile =
-        config.sops.secrets.authelia-jwt-secret.path;
-
-      sessionSecretFile =
-        config.sops.secrets.authelia-session-secret.path;
-
-      storageEncryptionKeyFile =
-        config.sops.secrets.authelia-storage-encryption-key.path;
-    };
 
     environmentVariables = {
       AUTHELIA_AUTHENTICATION_BACKEND_LDAP_PASSWORD_FILE =
