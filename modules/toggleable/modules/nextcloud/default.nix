@@ -15,6 +15,11 @@
       mode = "0400";
     };
 
+    systemd.tmpfiles.rules = [
+        "d /data/nextcloud/nextcloud 0755 nextcloud nextcloud -"
+        "d /data/nextcloud/nextcloud/data 0755 nextcloud nextcloud -"
+    ];
+
     services.nextcloud = {
       enable = true;
       package = pkgs.nextcloud35;
@@ -26,6 +31,11 @@
       phpOptions = {
         "opcache.interned_strings_buffer" = "10";
       };
+      extraApps = {
+        inherit (config.services.nextcloud.package.packages.apps)
+        user_oidc;
+      };
+      extraAppsEnable = true;
 
       settings = {
         maintenance_window_start = 1;
@@ -52,13 +62,42 @@
         User = "root";
       };
 
+
       script = ''    
         ${config.services.nextcloud.occ}/bin/nextcloud-occ files:scan --all'';
     };
 
-    systemd.tmpfiles.rules = [
-        "d /data/nextcloud/nextcloud 0755 nextcloud nextcloud -"
-        "d /data/nextcloud/nextcloud/data 0755 nextcloud nextcloud -"
-    ];
+    systemd.services.nextcloud-oidc-setup = {
+      description = "Configure Nextcloud OIDC provider";
+
+      wantedBy = [ "multi-user.target" ];
+      after = [ "nextcloud-setup.service" ];
+      requires = [ "nextcloud-setup.service" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        User = "nextcloud";
+        Group = "nextcloud";
+      };
+
+      path = [ pkgs.coreutils ];
+
+      script = ''
+        set -euo pipefail
+
+        ${config.services.nextcloud.occ}/bin/nextcloud-occ \
+          user_oidc:provider authelia \
+          --clientid="nextcloud" \
+          --clientsecret-file=${config.sops.secrets.nextcloud-oidc-client-secret.path} \
+          --discoveryuri="https://auth.${config.globals.server-url}/.well-known/openid-configuration" \
+          --scope="openid profile email groups" \
+          --mapping-uid="preferred_username" \
+          --mapping-display-name="name" \
+          --mapping-email="email" \
+          --mapping-groups="groups" \
+          --unique-uid=0 \
+          --no-interaction
+      '';
+    };
   };
 }
