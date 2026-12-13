@@ -97,6 +97,8 @@
           --mapping-display-name="name" \
           --mapping-email="email" \
           --mapping-groups="groups" \
+          --group-whitelist-regex="/^nextcloud$/" \
+          --group-restrict-login-to-whitelist="1" \
           --unique-uid=0 \
           --no-interaction
       '';
