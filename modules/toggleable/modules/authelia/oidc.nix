@@ -5,6 +5,7 @@ let
 in
 {
 
+  # see https://www.authelia.com/configuration/identity-providers/openid-connect/clients/
   services.authelia.instances.main.settings.identity_providers.oidc = {
     clients = [
       {
