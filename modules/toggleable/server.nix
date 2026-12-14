@@ -7,8 +7,8 @@
     ./modules/nextcloud
     ./modules/duckdns
     ./modules/tv
-    ./modules/authelia
-    ./modules/auth-backend
+    # ./modules/authelia
+    # ./modules/auth-backend
 
     ./modules/sgbd
 
