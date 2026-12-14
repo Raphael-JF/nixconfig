@@ -6,7 +6,7 @@
     ./modules/icloud-backup
     ./modules/nextcloud
     ./modules/duckdns
-    ./modules/tv
+        ./modules/tv
     # ./modules/authelia
     # ./modules/auth-backend
     ./modules/authentik
