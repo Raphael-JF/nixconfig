@@ -1,7 +1,7 @@
 {lib, config, ...}:
 {
   services.nginx.virtualHosts = lib.genAttrs
-  (lib.mapAttrsToList (_: service: service.domain) config.globals.generated.proxy-protected-raph-services)
+  (lib.mapAttrsToList (_: service: service.auth.domain) config.globals.generated.proxy-protected-raph-services)
   (_: {
     forceSSL = true;
     enableACME = true;
