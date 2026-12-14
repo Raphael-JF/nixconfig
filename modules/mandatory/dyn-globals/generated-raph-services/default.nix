@@ -6,7 +6,7 @@ let
   filters = {
     aliased-raph-services = s: s.aliases.enable;
     checked-raph-services = s: s.aliases.enableHealthcheck;
-    proxy-protected-raph-services = s: s.auth.mode == "proxy";
+    proxy-protected-raph-services = s: s.auth.method == "proxy";
   };
 in
 {

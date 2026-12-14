@@ -73,6 +73,7 @@ in
 {
   imports = [
     ./postgresql.nix
+    ./nginx.nix
   ];
   sops.secrets.authentik-secret-key = {
     # TODO: adjust this to your path
