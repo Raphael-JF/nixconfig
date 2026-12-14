@@ -42,7 +42,7 @@
     homepage.auth = {
       enable = true;
 
-      domain = "homepage.config.globals.server-url";
+      domain = "homepage.${config.globals.server-url}";
 
       upstream =
         "http://127.0.0.1:${toString config.globals.ports.homepage}";
