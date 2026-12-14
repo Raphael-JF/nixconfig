@@ -9,6 +9,7 @@
     ./modules/tv
     # ./modules/authelia
     # ./modules/auth-backend
+    ./modules/authentik
 
     ./modules/sgbd
 
