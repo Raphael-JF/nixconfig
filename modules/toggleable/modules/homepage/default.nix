@@ -18,7 +18,7 @@ in
     enable = true;
     listenPort = port;
     openFirewall = false;
-    allowedHosts = config.globals.server-url;
+    allowedHosts = "homepage.${config.globals.server-url}";
 
     settings = {
       title = "Raph's Server";
