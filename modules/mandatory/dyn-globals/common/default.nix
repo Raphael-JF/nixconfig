@@ -14,13 +14,22 @@
       recipiz-backend = 3000;
       recipiz-frontend = 3001;
       adguard-frontend = 3003;
+
       lldap-ldap = 3890;
       healthchecks = 8000;
       qbittorrent-frontend = 8010;
       homepage = 8082;
       auth-backend = 8090;
+
+      authentix-server-http = 9000;
+      authentix-worker-http = 9001;
+
       authelia = 9091;
       jackett = 9117;
+
+      authentix-server-metrics = 9300;
+      authentix-worker-metrics = 9301;
+
       lldap-web = 17170;
       qbittorrent-torrenting = 46777; # must be the same as the port in airvpn
       wg-server-home = 51820;

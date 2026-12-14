@@ -42,14 +42,14 @@
     homepage.auth = {
       enable = true;
 
-      domain = config.globals.server-url;
+      domain = "homepage.config.globals.server-url";
 
       upstream =
         "http://127.0.0.1:${toString config.globals.ports.homepage}";
 
       allowedGroups = [ "admins" ];
 
-      authMode = "required";
+      method = "proxy";
     };
 
     #server
@@ -63,7 +63,7 @@
 
       allowedGroups = [ "admins" "recipiz" ];
 
-      authMode = "optional";
+      method = "proxy";
     };
 
 
@@ -78,7 +78,7 @@
 
       allowedGroups = [ "admins" ];
 
-      authMode = "required";
+      method = "proxy";
     };
   };
 }

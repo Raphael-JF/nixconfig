@@ -1,8 +1,8 @@
 { config, pkgs, lib, ... }:
 let
 
-  # TODO: Change this to your domain
   domain = config.globals.server-url;
+  ports = config.globals.ports;
 
 
   authentikStateDirName = "authentik";
@@ -10,12 +10,10 @@ let
   authentikUser = "authentik";
   authentikGroup = "authentik";
   authentikPackage = pkgs.authentik;
+   
 
-  serverHttpPort = 9000;
-  serverMetricsPort = 9300;
-  workerHttpPort = 9001;
-  workerMetricsPort = 9301;
 
+   
   # Configuration that is common to authentik's server and worker processes
   commonEnvironment = {
     AUTHENTIK_POSTGRESQL__HOST = "/run/postgresql";
@@ -32,13 +30,13 @@ let
   };
 
   serverEnvironment = commonEnvironment // {
-    AUTHENTIK_LISTEN__HTTP = "127.0.0.1:${toString serverHttpPort}";
-    AUTHENTIK_LISTEN__METRICS = "127.0.0.1:${toString serverMetricsPort}";
+    AUTHENTIK_LISTEN__HTTP = "127.0.0.1:${toString ports.authentix-server-http}";
+    AUTHENTIK_LISTEN__METRICS = "127.0.0.1:${toString ports.authentix-server-metrics}";
   };
 
   workerEnvironment = commonEnvironment // {
-    AUTHENTIK_LISTEN__HTTP = "127.0.0.1:${toString workerHttpPort}";
-    AUTHENTIK_LISTEN__METRICS = "127.0.0.1:${toString workerMetricsPort}";
+    AUTHENTIK_LISTEN__HTTP = "127.0.0.1:${toString ports.authentix-worker-http}";
+    AUTHENTIK_LISTEN__METRICS = "127.0.0.1:${toString ports.authentix-worker-metrics}";
   };
 
   # Function to generate the systemd configuration for each role (server or worker).
@@ -108,14 +106,30 @@ in
     authentik-worker = authentikSystemdService "worker" workerEnvironment;
   };
 
-  services.nginx.virtualHosts.${domain} = {
-    forceSSL = true;
-    enableACME = true;
+  services.nginx = {
+    appendHttpConfig = ''
+      upstream authentik {
+        server 127.0.0.1:${toString ports.authentix-server-http};
+        keepalive 10;
+      }
 
-    locations."/" = {
-      proxyPass = "http://127.0.0.1:${toString serverHttpPort}";
-      recommendedProxySettings = true;
-      proxyWebsockets = true;
+      map $http_upgrade $connection_upgrade_keepalive {
+        default upgrade;
+        ""      "";
+      }
+    '';
+    virtualHosts.${domain} = {
+      forceSSL = true;
+      enableACME = true;
+
+      locations."/" = {
+        proxyPass = "http://authentik";";
+        recommendedProxySettings = true;
+        proxyWebsockets = true;
+      };
+
     };
   };
+
+     
 }
