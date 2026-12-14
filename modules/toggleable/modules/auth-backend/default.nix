@@ -42,7 +42,7 @@ in
         domain
         upstream
         allowedGroups
-        authMode;
+        method;
       })
       gatewayServices;
 

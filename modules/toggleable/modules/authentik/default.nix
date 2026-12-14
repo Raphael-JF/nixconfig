@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, ... }:
 let
 
   domain = config.globals.server-url;
@@ -10,10 +10,10 @@ let
   authentikUser = "authentik";
   authentikGroup = "authentik";
   authentikPackage = pkgs.authentik;
-   
 
 
-   
+
+
   # Configuration that is common to authentik's server and worker processes
   commonEnvironment = {
     AUTHENTIK_POSTGRESQL__HOST = "/run/postgresql";
@@ -55,7 +55,7 @@ let
     # check the latter explicitly.
     preStart = ''
       ${config.services.postgresql.package}/bin/pg_isready -h /run/postgresql -d authentik -U authentik
-    '';
+      '';
 
     serviceConfig = {
       Type = "simple";
@@ -123,13 +123,11 @@ in
       enableACME = true;
 
       locations."/" = {
-        proxyPass = "http://authentik";";
+        proxyPass = "http://authentik";
         recommendedProxySettings = true;
         proxyWebsockets = true;
       };
 
     };
-  };
-
-     
+  };  
 }

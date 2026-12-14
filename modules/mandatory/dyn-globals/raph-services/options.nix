@@ -35,7 +35,7 @@
             default = null;
           };
 
-          authMode = lib.mkOption {
+          method = lib.mkOption {
             type = lib.types.enum [
               "required"
               "optional"
