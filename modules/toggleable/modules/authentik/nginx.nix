@@ -1,7 +1,11 @@
 { lib, config, ... }:
 
 let
-  proxyProtected = config.globals.generated.proxy-protected-raph-services;
+  proxyProtected = config.globals.generated.proxy-protected-raph-services //
+    {
+    "https://auth.${config.globals.server-url}" = 
+        { auth.domain = "auth.${config.globals.server-url}"; };
+    };
 in
 {
   services.nginx.virtualHosts = lib.genAttrs
