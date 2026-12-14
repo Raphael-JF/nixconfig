@@ -36,10 +36,8 @@
           };
 
           method = lib.mkOption {
-            type = lib.types.enum [
-              "proxy"
-            ];
-            default = "proxy";
+            type = lib.types.nullOr (lib.types.enum [ "proxy" ]);
+            default = null;
           };
         };
 
