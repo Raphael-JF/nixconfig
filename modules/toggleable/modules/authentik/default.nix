@@ -119,7 +119,7 @@ in
         ""      "";
       }
     '';
-    virtualHosts.${domain} = {
+    virtualHosts."auth.${domain}" = {
       forceSSL = true;
       enableACME = true;
 
@@ -129,6 +129,12 @@ in
         proxyWebsockets = true;
       };
 
+    };
+    virtualHosts.${domain} = {
+      forceSSL = true;
+      enableACME = true;
+
+      locations."/".return = "301 https://auth.${domain}$request_uri";
     };
   };  
 }
