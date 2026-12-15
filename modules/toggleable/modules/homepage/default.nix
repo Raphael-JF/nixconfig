@@ -31,7 +31,7 @@ in
         Compte = [
           {
             "Se déconnecter" = [
-              { href = "https://${config.globals.server-url}/_auth/logout"; }
+              { href = "https://homepage.${config.globals.server-url}/outpost.goauthentik.io/sign_out"; }
             ];
           }
         ];
