@@ -13,6 +13,8 @@ in
 
     restartUnits = [ "dnsproxy.service" ];
 
+# when server will be online, change upstream to this
+# - "https://${domain}/dns-query/${config.sops.placeholder."adguard-doh-token"}"
     content = ''
       listen-addrs:
         - "127.0.0.1"
@@ -21,7 +23,7 @@ in
         - 53
 
       upstream:
-        - "https://${domain}/dns-query/${config.sops.placeholder."adguard-doh-token"}"
+        - "https://dns.quad9.net/dns-query"
 
       bootstrap:
         - "1.1.1.1:53"
