@@ -23,7 +23,7 @@ in
         - 53
 
       upstream:
-        - "1.1.1.1"
+        - "https://1.1.1.1/dns-query"
 
       bootstrap:
         - "1.1.1.1:53"
