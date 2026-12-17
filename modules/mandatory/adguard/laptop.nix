@@ -23,7 +23,7 @@ in
         - 53
 
       upstream:
-        - "https://dns.quad9.net/dns-query"
+        - "1.1.1.1"
 
       bootstrap:
         - "1.1.1.1:53"
