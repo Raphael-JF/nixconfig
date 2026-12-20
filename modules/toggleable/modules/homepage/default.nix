@@ -27,7 +27,7 @@ in
       '';
       postInstall = (old.postInstall or "") + ''
         mkdir -p $out/share/homepage/public/images
-        cp ${./assets/background.jpg} \
+        cp ${./background.jpg} \
           $out/share/homepage/public/images/background.jpg
       '';
     });
