@@ -27,6 +27,19 @@
             };
           };
         }
+        {
+          "Authentik" = {
+            icon = "mdi-shield-account";
+            description = "Gestionnaire d'identité et d'accès";
+            href = "https://auth.${config.globals.server-url}"; # access from the outside
+            widget = {
+              type = "authentik";
+              version = 2;
+              key = "{{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}";
+              url = "https://auth.${config.globals.server-url}"; # access from the outside with a token
+            };
+          };
+        }
       ];
     }
   ];

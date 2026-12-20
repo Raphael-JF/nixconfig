@@ -122,6 +122,7 @@ in
       ) config.globals.generated.checked-raph-services)}
 
       HOMEPAGE_VAR_QBITTORRENT_API_KEY=${config.sops.placeholder."qbittorrent-api-key"}
+      HOMEPAGE_VAR_AUTHENTIK_API_KEY=${config.sops.placeholder."authentik-api-key"}
     '';
     restartUnits = [ "homepage-dashboard.service" ];
   };

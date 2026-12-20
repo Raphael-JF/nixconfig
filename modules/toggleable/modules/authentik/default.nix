@@ -85,6 +85,12 @@ in
     mode = "0400";
   };
 
+  sops.secrets.authentik-api-key = {
+    sopsFile = ./secrets.yaml;
+    key = "authentik-api-key";
+  };
+
+
   users.groups.${authentikGroup} = { };
 
   users.users.${authentikUser} = {
