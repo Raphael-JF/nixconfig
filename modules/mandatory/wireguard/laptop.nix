@@ -111,7 +111,7 @@ in
             method = "manual";
             address1 = "${laptop.wg-home-ip}/24";
             "never-default" = false;
-            dns = "1.1.1.1;9.9.9.9;";
+            dns = "10.100.0.1;";
             dns-priority = -50;
           };
 
