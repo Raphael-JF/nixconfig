@@ -78,6 +78,7 @@ in
     settings = {
       SITE_ROOT = "https://${config.globals.raph-services.healthchecks.auth.domain}";
       ALLOWED_HOSTS = [ "*" ];
+      REMOTE_USER_HEADER = "HTTP_X_AUTHENTIK_EMAIL";
       SECRET_KEY_FILE = config.sops.secrets."healthchecks-secret-key".path;
     };
   };
