@@ -1,9 +1,10 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
 
   domain = config.globals.server-url;
   ports = config.globals.ports;
 
+  blueprintsDir = import ./raph-services/blueprints.nix { inherit pkgs lib config; };
 
   authentikStateDirName = "authentik";
   authentikStateDir = "/var/lib/${authentikStateDirName}";
@@ -19,7 +20,7 @@ let
     AUTHENTIK_POSTGRESQL__HOST = "/run/postgresql";
     AUTHENTIK_POSTGRESQL__NAME = "authentik";
     AUTHENTIK_POSTGRESQL__USER = "authentik";
-
+    AUTHENTIK_BLUEPRINTS_DIR = "${blueprintsDir}";
     AUTHENTIK_LISTEN__TRUSTED_PROXY_CIDRS = "127.0.0.0/8,::1/128";
 
     AUTHENTIK_STORAGE__FILE__PATH = authentikStateDir;
@@ -73,7 +74,7 @@ in
 {
   imports = [
     ./postgresql.nix
-    ./nginx.nix
+    ./raph-services
   ];
   sops.secrets.authentik-secret-key = {
     # TODO: adjust this to your path

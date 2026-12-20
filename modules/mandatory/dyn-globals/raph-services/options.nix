@@ -19,8 +19,6 @@
         };
 
         auth = {
-          enable = lib.mkEnableOption "Centralized authentication";
-
           domain = lib.mkOption {
             type = lib.types.nullOr lib.types.str;
             default = null;

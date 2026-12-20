@@ -40,8 +40,6 @@
 
     #server
     homepage.auth = {
-      enable = true;
-
       domain = "homepage.${config.globals.server-url}";
 
       upstream =
@@ -54,8 +52,6 @@
 
     #server
     recipiz.auth = {
-      enable = true;
-
       domain = "recipiz.${config.globals.server-url}";
 
       upstream =
@@ -69,8 +65,6 @@
 
     #server
     qbittorrent.auth = {
-      enable = true;
-
       domain = "qbittorrent.${config.globals.server-url}";
 
       upstream =
