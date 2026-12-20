@@ -76,8 +76,8 @@ in
     listenAddress = "127.0.0.1";
     port = port;
     settings = {
-      SITE_ROOT = "http://127.0.0.1:${toString port}";
-      ALLOWED_HOSTS = [ "127.0.0.1" ];
+      SITE_ROOT = "https://${config.globals.raph-services.healthchecks.auth.domain}";
+      ALLOWED_HOSTS = [ "*" ];
       SECRET_KEY_FILE = config.sops.secrets."healthchecks-secret-key".path;
     };
   };
