@@ -6,7 +6,7 @@ let
     config.globals.generated.checked-raph-services;
 in
 {
-  services.homepage-dashboard.services = 
+  services.homepage-dashboard.services = [
     {
       "Sauvegardes régulières" = 
         (lib.mapAttrsToList (name: _: {
@@ -35,5 +35,6 @@ in
           };
         }
       ];
-    };
+    }
+  ];
 }
