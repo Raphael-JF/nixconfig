@@ -37,7 +37,7 @@ in
       language = "fr";
       theme = "dark";
       color = "slate";          # slate, zinc, neutral, stone, indigo, violet…
-      headerStyle = "boxed";    # clean | boxed | underlined | boxedWidgets
+      headerStyle = "boxedWidgets";    # clean | boxed | underlined | boxedWidgets
       cardBlur = "md";          # donne un effet "verre" (surtout avec un fond)
       statusStyle = "dot";      # pastille discrète au lieu du texte "UP"
       useEqualHeights = true;   # cartes alignées
@@ -54,8 +54,8 @@ in
       layout = {
         "Médias"          = { style = "row"; columns = 3; icon = "mdi-play-box-multiple"; };
         "Infrastructure"  = { style = "row"; columns = 3; icon = "mdi-server-network"; };
-        "Sauvegardes"     = { style = "row"; columns = 3; icon = "mdi-backup-restore"; };
-        "Torrenting"      = { style = "row"; columns = 3; icon = "mdi-torrent"; };
+        "Sauvegardes régulières"     = { style = "row"; columns = 3; icon = "mdi-backup-restore"; };
+        "Torrenting"      = { style = "row"; columns = 3; icon = "mdi-lan-connect"; };
       };
     };
    widgets = [

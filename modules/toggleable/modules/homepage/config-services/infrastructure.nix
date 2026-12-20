@@ -8,6 +8,7 @@
         {
           "Duckdns" = {
             icon = "mdi-domain";
+            description = "Service de DNS dynamique";
             widget = {
               type = "healthchecks";
               url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}"; # access from the inside

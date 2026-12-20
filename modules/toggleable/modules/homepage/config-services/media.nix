@@ -21,6 +21,7 @@
         {
           Recettes = {
             href = "https://${config.globals.raph-services.recipiz.auth.domain}"; # acces from the outside
+            description = "Mes recettes de cuisine";
             siteMonitor = "https://${config.globals.raph-services.recipiz.auth.domain}"; # same
           };
         }
