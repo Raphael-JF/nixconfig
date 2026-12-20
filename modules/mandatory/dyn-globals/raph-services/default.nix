@@ -74,5 +74,23 @@
 
       method = "proxy";
     };
+
+    adguard.auth = {
+      domain = "adguard.${config.globals.server-url}";
+
+      upstream = 
+        "http://127.0.0.1:${toString config.globals.ports.adguard-frontend}";
+
+      allowedGroups = [ "admins" ];
+
+      method = "proxy";
+    };
+
+
+
+
+
+    
+    
   };
 }

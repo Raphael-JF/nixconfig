@@ -19,24 +19,81 @@ in
     listenPort = port;
     openFirewall = false;
     allowedHosts = "homepage.${config.globals.server-url}";
+    package = pkgs.homepage-dashboard.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/widgets/healthchecks/component.jsx \
+          --replace-fail 'new Intl.DateTimeFormat(i18n.language, dateOptions)' \
+                         'new Intl.DateTimeFormat("fr-FR", dateOptions)'
+      '';
+      postInstall = (old.postInstall or "") + ''
+        mkdir -p $out/share/homepage/public/images
+        cp ${./assets/background.jpg} \
+          $out/share/homepage/public/images/background.jpg
+      '';
+    });
 
     settings = {
       title = "Raph's Server";
       language = "fr";
       theme = "dark";
-    };
+      color = "slate";          # slate, zinc, neutral, stone, indigo, violet…
+      headerStyle = "boxed";    # clean | boxed | underlined | boxedWidgets
+      cardBlur = "md";          # donne un effet "verre" (surtout avec un fond)
+      statusStyle = "dot";      # pastille discrète au lieu du texte "UP"
+      useEqualHeights = true;   # cartes alignées
+      hideVersion = true;
+      quicklaunch = { searchDescriptions = true; };
 
-    bookmarks = [
-      {
-        Compte = [
-          {
-            "Se déconnecter" = [
-              { href = "https://homepage.${config.globals.server-url}/outpost.goauthentik.io/sign_out"; }
-            ];
-          }
-        ];
-      }
+      background = {
+            image = "/images/background.jpg";
+            blur = "sm";
+            brightness = 50;
+            opacity = 70;
+      };
+
+      layout = {
+        "Médias"          = { style = "row"; columns = 3; icon = "mdi-play-box-multiple"; };
+        "Infrastructure"  = { style = "row"; columns = 3; icon = "mdi-server-network"; };
+        "Sauvegardes"     = { style = "row"; columns = 3; icon = "mdi-backup-restore"; };
+        "Torrenting"      = { style = "row"; columns = 3; icon = "mdi-torrent"; };
+      };
+    };
+   widgets = [
+      # Titre / texte d'accueil
+      { greeting = { text_size = "3xl"; text = "Raph's Server"; }; }
+
+      { datetime = {
+          text_size = "xl";
+          locale = "fr";
+          format = { timeStyle = "short"; dateStyle = "short"; hourCycle = "h23"; };
+      }; }
+
+      { resources = {
+          label = "Ressources";
+          cpu = true;
+          memory = true;
+          uptime = true;
+      }; }
+
+      { resources = {
+          label = "Disques";
+          disk = [ "/" "/data" "/torrents" ];
+      }; }
     ];
+  bookmarks = [
+    {
+      Compte = [
+        {
+          "Se déconnecter" = [
+            {
+              href = "https://homepage.${config.globals.server-url}/outpost.goauthentik.io/sign_out";
+              target = "_self";
+            }
+          ];
+        }
+      ];
+    }
+  ];
     
   };
 
