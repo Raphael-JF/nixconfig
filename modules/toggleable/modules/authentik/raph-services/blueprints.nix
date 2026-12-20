@@ -51,7 +51,9 @@ let
           name: ${app.slug}
         attrs:
           authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
-          invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          # Log out the Authentik session as well as the current application,
+          # triggering single logout for the other connected applications.
+          invalidation_flow: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
           external_host: https://${app.domain}
           internal_host: ${app.upstream}
 
