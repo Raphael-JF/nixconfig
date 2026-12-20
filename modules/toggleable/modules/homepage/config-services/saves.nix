@@ -12,10 +12,10 @@ in
         (lib.mapAttrsToList (name: _: {
           ${lib.removePrefix "icloud-backup-" name} = {
             icon = "mdi-camera";
-            href = "https://${config.globals.raph-services.healthchecks.domain}";
+            href = "https://${config.globals.raph-services.healthchecks.auth.domain}"; # access from the outside
             widget = {
               type = "healthchecks";
-              url = "https://${config.globals.raph-services.healthchecks.domain}";
+              url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}"; # access from the inside
               key = "{{HOMEPAGE_VAR_HEALTHCHECKS_API_KEY}}";
               uuid = "{{HOMEPAGE_VAR_HEALTHCHECKS_${lib.replaceStrings [ "-" ] [ "_" ] name}}}";
             };
@@ -25,9 +25,10 @@ in
         {
           "Desktop RAID" = {
             icon = "mdi-backup-restore";
+            href = "https://${config.globals.raph-services.healthchecks.auth.domain}"; # access from the outside
             widget = {
               type = "healthchecks";
-              url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}";
+              url = "http://127.0.0.1:${toString config.globals.ports.healthchecks}"; # access from the inside
               key = "{{HOMEPAGE_VAR_HEALTHCHECKS_API_KEY}}";
               uuid = "{{HOMEPAGE_VAR_HEALTHCHECKS_server_btrbk}}";   
             };
