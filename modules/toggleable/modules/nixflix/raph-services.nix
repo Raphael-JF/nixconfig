@@ -20,17 +20,13 @@ in {
   };
 
   services.nginx.virtualHosts."jellyfin.${config.globals.server-url}" = {
+    listenAddresses = [ config.globals.server.wg-home-ip ];
     forceSSL = true;
     enableACME = true;
-
     locations."/" = {
       proxyPass = "http://${ns}:${toString config.globals.ports.jellyfin}";
-
-      extraConfig = ''
-        allow 10.100.0.0/24;
-        deny all;
-        error_page 403 =444;
-      '';
+      proxyWebsockets = true;
+      recommendedProxySettings = true;
     };
   };
 

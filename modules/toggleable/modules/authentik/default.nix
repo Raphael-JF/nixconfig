@@ -129,9 +129,10 @@ in
     virtualHosts."_" = {
       default = true;
       rejectSSL = true;
-      extraConfig = ''
-        return 444;
-      '';
+      listenAddresses = [ "0.0.0.0" "[::]" config.globals.server.wg-home-ip ];
+      locations."/".return = "444";
+      # sinon le renouvellement du certificat de Jellyfin échoue
+      locations."^~ /.well-known/acme-challenge/".root = "/var/lib/acme/acme-challenge";
     };
 
     virtualHosts."auth.${domain}" = {
