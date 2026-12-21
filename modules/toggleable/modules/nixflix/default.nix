@@ -44,10 +44,12 @@ in
       enable = true;
       webuiPort = ports.qbittorrent-frontend;
       torrentingPort = ports.qbittorrent-torrenting;
-      password = { _secret = config.sops.secrets.qbittorrent-password.path; };
+      # password = { _secret = config.sops.secrets.qbittorrent-password.path; };
       serverConfig.Preferences.WebUI = {
-        Username = "raph";
-        Password_PBKDF2 = "@ByteArray(zOD+diJc6QyKIibZG6MKbQ==:VCH7oIzEYEq++Zgj/YwSKZQjG9eBoYrBdqkdmtT6JM7IsXfSglY6YN05KbIaYOp+rm8G8u7ZEn0lh0uAL1FBHg==)";
+        # Username = "raph";
+        # Password_PBKDF2 = "@ByteArray(zOD+diJc6QyKIibZG6MKbQ==:VCH7oIzEYEq++Zgj/YwSKZQjG9eBoYrBdqkdmtT6JM7IsXfSglY6YN05KbIaYOp+rm8G8u7ZEn0lh0uAL1FBHg==)";
+        AuthSubnetWhitelistEnabled = true;
+        AuthSubnetWhitelist = "192.168.15.0/24";
       };
     };
 
@@ -57,6 +59,7 @@ in
       config = {
         apiKey = secret "sonarr-api-key";
         hostConfig.password = secret "sonarr-password";
+        hostConfig.authenticationRequired = false;
       };
     };
     radarr = {
@@ -65,6 +68,7 @@ in
       config = {
         apiKey = secret "radarr-api-key";
         hostConfig.password = secret "radarr-password";
+        hostConfig.authenticationRequired = false;
       };
     };
     prowlarr = {
@@ -73,6 +77,7 @@ in
       config = {
         apiKey = secret "prowlarr-api-key";
         hostConfig.password = secret "prowlarr-password";
+        hostConfig.authenticationRequired = false;
       };
     };
     flaresolverr.enable = true;
