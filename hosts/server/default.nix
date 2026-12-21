@@ -99,5 +99,10 @@
     };
   };
   systemd.defaultUnit = lib.mkForce "multi-user.target";
+
+  sops.secrets.qbittorrent-api-key = {
+    restartUnits = [ "homepage-dashboard.service" ];
+  };
+
   system.stateVersion = "26.05";
 }

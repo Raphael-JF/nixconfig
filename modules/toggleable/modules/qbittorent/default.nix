@@ -17,8 +17,5 @@ let ports = config.globals.ports;
     group = "qbittorrent";
   };
 
-  sops.secrets.qbittorrent-api-key = {
-    restartUnits = [ "homepage-dashboard.service" ];
-  };
 
 }
