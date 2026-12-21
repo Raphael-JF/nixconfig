@@ -51,6 +51,7 @@ lib.mkMerge [
       "never-default" = false;
       dns = "${config.globals.server.wg-home-ip}"; #see adguard config
       dns-priority = -50;
+      dns-search = "~.;"; # every doamin is searched trough this tunnel, thus to adguard
     };
 
     # IPv6 is supported by the helper. Keep the existing profile behavior

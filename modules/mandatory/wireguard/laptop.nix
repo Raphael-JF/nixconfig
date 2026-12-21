@@ -59,8 +59,9 @@ lib.mkMerge [
       method = "manual";
       address1 = "${laptop.wg-home-ip}/24";
       "never-default" = false;
-      dns = "${config.globals.server.wg-home-ip}"; #see adguard config
+      dns = "${config.globals.server.wg-home-ip}";
       dns-priority = -50;
+      dns-search = "~.;";
     };
 
     # IPv6 is supported by the helper. Keep the existing profile behavior
