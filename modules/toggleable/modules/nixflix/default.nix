@@ -20,7 +20,7 @@ in
     "prowlarr-api-key" "prowlarr-password"
     "seerr-api-key"
     "jellyfin-api-key" "jellyfin-admin-password"
-    "qbittorent-password"
+    "qbittorrent-password"
   ] (_: { sopsFile = ./secrets.yaml; });
 
   nixflix = {
