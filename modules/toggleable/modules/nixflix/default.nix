@@ -59,7 +59,7 @@ in
       config = {
         apiKey = secret "sonarr-api-key";
         hostConfig.password = secret "sonarr-password";
-        hostConfig.authenticationRequired = false;
+        hostConfig.authenticationRequired = "disabled";
       };
     };
     radarr = {
@@ -68,7 +68,7 @@ in
       config = {
         apiKey = secret "radarr-api-key";
         hostConfig.password = secret "radarr-password";
-        hostConfig.authenticationRequired = false;
+        hostConfig.authenticationRequired = "disabled";
       };
     };
     prowlarr = {
@@ -77,7 +77,7 @@ in
       config = {
         apiKey = secret "prowlarr-api-key";
         hostConfig.password = secret "prowlarr-password";
-        hostConfig.authenticationRequired = false;
+        hostConfig.authenticationRequired = "disabled";
       };
     };
     flaresolverr.enable = true;
