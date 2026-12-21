@@ -42,6 +42,7 @@
       luks-root-part = "/dev/disk/by-uuid/44744f5c-5d80-4334-adfb-320cd4ecbda6";
       wg-gaming-ip = "10.101.0.1";
       wg-gaming-windows-ip = "10.101.0.254";
+      wg-home-ip = "10.100.0.4";
     };
 
     server = {
@@ -55,6 +56,9 @@
       wg-home-ip = "10.100.0.2";
     };
 
-    iphone.wg-home-ip = "10.100.0.3";
+    iphone = {
+      wg-home-ip = "10.100.0.3";
+      wg-gaming-ip = "10.101.0.3";
+    };
   };
 }

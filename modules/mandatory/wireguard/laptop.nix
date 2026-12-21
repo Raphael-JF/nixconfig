@@ -1,123 +1,88 @@
-{lib, config, ... }:
+{ lib, config, ... }:
 
 let
+  wg = import ./functions.nix { inherit config lib; };
+
   laptop = config.globals.laptop;
   desktop = config.globals.desktop;
 
   gamingPort = config.globals.ports.wg-desktop-gaming;
   homePort = config.globals.ports.wg-server-home;
 
-  desktopKey = lib.strings.trim (
-    builtins.readFile ../../../secrets/wireguard-keys/desktop-gaming.pub
-  );
 
-  desktopWindowsKey = lib.strings.trim (
-    builtins.readFile ../../../secrets/wireguard-keys/desktop-gaming-windows.pub
-  );
-
-  serverKey = lib.strings.trim (
-    builtins.readFile ../../../secrets/wireguard-keys/server-home.pub
-  );
 in
-{
-  sops.secrets = {
-    "wg-gaming-private" = {
-      sopsFile = ../../../secrets/wireguard-keys/laptop-gaming.key;
-      format = "binary";
+lib.mkMerge [
+  (wg.mkNetworkManager {
+    interface = "wg-gaming";
+    privateKeySecret = "laptop-wg-gaming";
+
+    peers = [
+      {
+        publicKey = wg.pub ./keys/desktop-gaming.pub;
+        endpoint = "${config.globals.server-url}:${toString gamingPort}";
+        allowedIPs = [ "${desktop.wg-gaming-ip}/32" ];
+        persistentKeepalive = 25;
+      }
+      {
+        publicKey = wg.pub ./keys/desktop-gaming-windows.pub;
+        endpoint = "${config.globals.server-url}:${toString gamingPort}";
+        allowedIPs = [ "${desktop.wg-gaming-windows-ip}/32" ];
+        persistentKeepalive = 25;
+      }
+    ];
+
+    ipv4 = {
+      method = "manual";
+      address1 = "${laptop.wg-gaming-ip}/24";
+      "never-default" = true;
     };
 
-    "wg-home-private" = {
-      sopsFile = ../../../secrets/wireguard-keys/laptop-home.key;
-      format = "binary";
+    # IPv6 is supported by the helper. Keep the existing profile behavior
+    # until IPv6 tunnel addresses and peer AllowedIPs have been allocated.
+    ipv6.method = "disabled";
+  })
+
+  (wg.mkNetworkManager {
+    interface = "wg-home";
+    privateKeySecret = "laptop-wg-home";
+
+    peers = [
+      {
+        publicKey = wg.pub ./keys/server-home.pub;
+        endpoint = "${config.globals.server-url}:${toString homePort}";
+        allowedIPs = [ "0.0.0.0/0" ]; # route all traffic through the server
+        persistentKeepalive = 25;
+      }
+    ];
+
+    ipv4 = {
+      method = "manual";
+      address1 = "${laptop.wg-home-ip}/24";
+      "never-default" = false;
+      dns = "${config.globals.server.wg-home-ip}"; #see adguard config
+      dns-priority = -50;
     };
-  };
 
-  # Les clés sont déchiffrées à l'exécution, pas dans le Nix store.
-  sops.templates."wireguard-nm.env" = {
-    content = ''
-      WG_GAMING_PRIVATE=${config.sops.placeholder."wg-gaming-private"}
-      WG_HOME_PRIVATE=${config.sops.placeholder."wg-home-private"}
-    '';
-  };
+    # IPv6 is supported by the helper. Keep the existing profile behavior
+    # until IPv6 tunnel addresses and peer AllowedIPs have been allocated.
+    ipv6.method = "disabled";
+  })
 
-  networking.firewall.checkReversePath = "loose";
+  {
+    sops.secrets = {
+      "laptop-wg-gaming" = {
+        sopsFile = ./keys/laptop-gaming.key;
+        format = "binary";
+      };
 
-  networking.networkmanager = {
-    enable = true;
-
-    ensureProfiles = {
-      environmentFiles = [
-        config.sops.templates."wireguard-nm.env".path
-      ];
-
-      profiles = {
-        wg-gaming = {
-          connection = {
-            id = "wg-gaming";
-            type = "wireguard";
-            interface-name = "wg-gaming";
-            autoconnect = false;
-          };
-
-          wireguard = {
-            "private-key" = "$WG_GAMING_PRIVATE";
-            "private-key-flags" = 0;
-          };
-
-          "wireguard-peer.${desktopKey}" = {
-            endpoint = "${config.globals.server-url}:${toString gamingPort}";
-            "allowed-ips" = "${desktop.wg-gaming-ip}/32;";
-            "persistent-keepalive" = 25;
-          };
-          
-          "wireguard-peer.${desktopWindowsKey}" = {
-            endpoint = "${config.globals.server-url}:${toString gamingPort}";
-            "allowed-ips" = "${desktop.wg-gaming-windows-ip}/32;";
-            "persistent-keepalive" = 25;
-          };
-
-          ipv4 = {
-            method = "manual";
-            address1 = "${laptop.wg-gaming-ip}/24";
-            "never-default" = true;
-          };
-
-          ipv6.method = "disabled";
-        };
-
-        wg-home = {
-          connection = {
-            id = "wg-home";
-            type = "wireguard";
-            interface-name = "wg-home";
-            autoconnect = false;
-          };
-
-          wireguard = {
-            "private-key" = "$WG_HOME_PRIVATE";
-            "private-key-flags" = 0;
-
-            # Gère la route par défaut et les règles de routage.
-            "ip4-auto-default-route" = true;
-          };
-
-          "wireguard-peer.${serverKey}" = {
-            endpoint = "${config.globals.server-url}:${toString homePort}";
-            "allowed-ips" = "0.0.0.0/0;";
-            "persistent-keepalive" = 25;
-          };
-
-          ipv4 = {
-            method = "manual";
-            address1 = "${laptop.wg-home-ip}/24";
-            "never-default" = false;
-            dns = "10.100.0.1;";
-            dns-priority = -50;
-          };
-
-          ipv6.method = "disabled";
-        };
+      "laptop-wg-home" = {
+        sopsFile = ./keys/laptop-home.key;
+        format = "binary";
       };
     };
-  };
-}
+
+    ## to see if the firewall is dropping packets from wg-home to the server's network interface, enable this logging option
+    # see with ' journalctl -k | grep "rpfilter drop" '
+    # networking.firewall.logReversePathDrops = true;
+  }
+]
