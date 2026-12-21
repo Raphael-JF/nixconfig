@@ -31,6 +31,7 @@ let
         nmcli general reload dns-full
       fi
 
+
       resolvectl flush-caches
     '';
   };
@@ -92,7 +93,7 @@ in
       type = "basic";
       source = pkgs.writeShellScript "adguard-dns-dispatcher" ''
         case "$2" in
-          up|dhcp4-change|dhcp6-change|dns-change|reapply|vpn-up)
+          up|down|vpn-up|vpn-down|dhcp4-change|dhcp6-change|reapply)
             if ${pkgs.systemd}/bin/systemctl is-active --quiet adguard-dns.service; then
               ${adguardDns} on
             fi
