@@ -66,8 +66,8 @@ in
       enable = true;
       vpn.enable = true;
       config = {
-        apiKey = secret "radarr-api-key";
         hostConfig.password = secret "radarr-password";
+        apiKey = secret "radarr-api-key";
         hostConfig.authenticationMethod = "external";
       };
     };
@@ -75,9 +75,18 @@ in
       enable = true;
       vpn.enable = true;
       config = {
-        apiKey = secret "prowlarr-api-key";
         hostConfig.password = secret "prowlarr-password";
+        apiKey = secret "prowlarr-api-key";
         hostConfig.authenticationMethod = "external";
+        indexers = [
+          { name = "1337x"; tags = [ "flaresolverr" ]; }
+          { name =  "The Pirate Bay"; }
+          { name =  "EZTV"; tags = [ "flaresolverr" ];  }
+          { name = "kickasstorrents.to"; tags = [ "flaresolverr" ]; }
+          { name = "LimeTorrents"; }
+          { name = "Nyaa.si"; }
+
+        ];
       };
     };
     flaresolverr.enable = true;
