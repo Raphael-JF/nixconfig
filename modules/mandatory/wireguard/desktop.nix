@@ -47,7 +47,7 @@ lib.mkMerge [
 
     ipv4 = {
       method = "manual";
-      address1 = "${laptop.wg-home-ip}/24";
+      address1 = "${desktop.wg-home-ip}/24";
       "never-default" = false;
       # dns = "${config.globals.server.wg-home-ip}"; #see adguard config
       # dns-priority = -50;

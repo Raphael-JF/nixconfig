@@ -11,13 +11,14 @@ let
       pkgs.networkmanager
       pkgs.systemd
       pkgs.gawk
+      pkgs.iproute2
     ];
 
     text = ''
       nmcli -t -f DEVICE,STATE device status \
         | awk -F: '$1 != "lo" && $1 != "wg-home" && $2 ~ /^connected/ {print $1}' \
         | while read -r dev; do
-            if [ "$1" = on ]; then
+            if [ "$1" = on ] && ! ip link show wg-home >/dev/null 2>&1; then              
               resolvectl dns "$dev" 127.0.0.1
               resolvectl domain "$dev" '~.'
             else
