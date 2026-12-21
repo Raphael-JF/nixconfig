@@ -33,7 +33,7 @@ in
     ];
   };
 
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkForce 1;
 
   networking.nat = {
     enable = true;

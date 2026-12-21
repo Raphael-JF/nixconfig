@@ -1,34 +1,91 @@
-# flake.nix : inputs.nixflix = { url = "github:kiriwalawren/nixflix"; inputs.nixpkgs.follows = "nixpkgs"; };
-# + inputs.nixflix.nixosModules.default dans les modules de mkHost (ou imports du module qbittorent)
-
-{ lib, config, ... }:
-  
+{ config, lib, ... }:
+let
+  ports = config.globals.ports;
+  secret = name: { _secret = config.sops.secrets.${name}.path; };
+in
 {
-  imports = [
-    ./raph-services.nix
-  ];
+  imports = [ ./raph-services.nix ];
 
-  sops.secrets.airvpn-conf = { sopsFile = ../../../../secrets/airvpn.conf.enc; format = "binary"; };
+  sops.secrets = {
+    # déplacé depuis l'ancien qbittorent/default.nix, inchangé
+    qbittorrent-api-key.restartUnits = [ "homepage-dashboard.service" ];
+
+    airvpn-conf = {
+      sopsFile = ../../../../secrets/airvpn.conf.enc;
+      format = "binary";
+    };
+  } // lib.genAttrs [
+    "sonarr-api-key" "sonarr-password"
+    "radarr-api-key" "radarr-password"
+    "prowlarr-api-key" "prowlarr-password"
+    "seerr-api-key"
+    "jellyfin-api-key" "jellyfin-admin-password"
+  ] (_: { sopsFile = ./secrets.yaml; });
 
   nixflix = {
     enable = true;
-    mediaDir = "/torrents/media";           # même FS que les téléchargements (hardlinks)
-    nginx.enable = false;                   # tu as déjà ton nginx + authentik
+    mediaDir = "/torrents/media";
+    downloadsDir = "/torrents/downloads";
+    mediaUsers = [ "raph" ];
+    serviceDependencies = [ "unlock-cryptssd.service" "torrents.mount" ];
 
     vpn = {
       enable = true;
       namespace = "torrent";
       wgConfFile = config.sops.secrets.airvpn-conf.path;
-      allowedIngress = [ ];                 # par défaut 192.168.1.0/24 : à fermer
-      allowedTCPPorts = [ config.globals.ports.qbittorrent-torrenting ];
-      allowedUDPPorts = [ config.globals.ports.qbittorrent-torrenting ];
+      allowedIngress = [ ];
+      allowedTCPPorts = [ ports.qbittorrent-torrenting ];
+      allowedUDPPorts = [ ports.qbittorrent-torrenting ];
     };
 
-    torrentClients.qbittorrent.enable = true;   # confiné par défaut avec vpn.enable
-    prowlarr.enable = true;
-    sonarr.enable   = true;
-    radarr.enable   = true;
-    seerr.enable    = true;
-    jellyfin = { enable = true; vpn.enable = true; };  # false par défaut, donc à activer
+    torrentClients.qbittorrent = {
+      enable = true;
+      webuiPort = ports.qbittorrent-frontend;
+      torrentingPort = ports.qbittorrent-torrenting;
+    };
+
+    sonarr = {
+      enable = true;
+      vpn.enable = true;
+      config = {
+        apiKey = secret "sonarr-api-key";
+        hostConfig.password = secret "sonarr-password";
+      };
+    };
+    radarr = {
+      enable = true;
+      vpn.enable = true;
+      config = {
+        apiKey = secret "radarr-api-key";
+        hostConfig.password = secret "radarr-password";
+      };
+    };
+    prowlarr = {
+      enable = true;
+      vpn.enable = true;
+      config = {
+        apiKey = secret "prowlarr-api-key";
+        hostConfig.password = secret "prowlarr-password";
+      };
+    };
+    flaresolverr.enable = true;
+
+    seerr = {
+      enable = true;
+      vpn.enable = true;
+      apiKey = secret "seerr-api-key";
+    };
+
+    jellyfin = {
+      enable = true;
+      vpn.enable = true;
+      apiKey = secret "jellyfin-api-key";
+      users.raph = {
+        mutable = false;
+        policy.isAdministrator = true;
+        password = secret "jellyfin-admin-password";
+      };
+      network.knownProxies = [ config.vpnNamespaces.torrent.bridgeAddress ];
+    };
   };
 }

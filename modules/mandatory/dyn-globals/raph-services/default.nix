@@ -55,13 +55,6 @@
     };
 
     #server
-    qbittorrent.auth = {
-      domain = "qbittorrent.${config.globals.server-url}";
-      upstream = "http://10.200.0.2:${toString config.globals.ports.qbittorrent-frontend}";
-      allowedGroups = [ "admins" ];
-      method = "proxy";
-    };
-
     adguard.auth = {
       domain = "adguard.${config.globals.server-url}";
       upstream = "http://127.0.0.1:${toString config.globals.ports.adguard-frontend}";
@@ -69,6 +62,8 @@
       method = "proxy";
     };
 
+    
+    #server
     healthchecks.auth = {
       domain = "healthchecks.${config.globals.server-url}";
       upstream = "http://127.0.0.1:${toString config.globals.ports.healthchecks}";

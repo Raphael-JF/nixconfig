@@ -1,4 +1,3 @@
-# modules/toggleable/modules/nixflix/raph-services.nix (serveur uniquement)
 { config, lib, ... }:
 let
   ns = config.vpnNamespaces.torrent.namespaceAddress;
