@@ -42,7 +42,7 @@ let
         endpoint = peer.endpoint or null;
         "persistent-keepalive" = peer.persistentKeepalive or null;
       } // lib.optionalAttrs (peer ? presharedKeySecret) {
-        "preshared-key" = "$${pskVariable}";
+        "preshared-key" = "$" + pskVariable;
         "preshared-key-flags" = 0;
       });
     };
@@ -129,7 +129,7 @@ in
       wireguard =
         wireguardOptions
         // {
-          private-key = "$${privateKeyVariable}";
+          private-key = "$" + privateKeyVariable;
           private-key-flags = 0;
         }
         // lib.optionalAttrs (listenPort != null) {
