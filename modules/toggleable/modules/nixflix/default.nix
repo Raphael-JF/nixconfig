@@ -20,6 +20,7 @@ in
     "prowlarr-api-key" "prowlarr-password"
     "seerr-api-key"
     "jellyfin-api-key" "jellyfin-admin-password"
+    "qbittorent-password"
   ] (_: { sopsFile = ./secrets.yaml; });
 
   nixflix = {
@@ -43,6 +44,11 @@ in
       enable = true;
       webuiPort = ports.qbittorrent-frontend;
       torrentingPort = ports.qbittorrent-torrenting;
+      password = { _secret = config.sops.secrets.qbittorrent-password.path; };
+      serverConfig.Preferences.WebUI = {
+        Username = "raph";
+        Password_PBKDF2 = "@ByteArray(zOD+diJc6QyKIibZG6MKbQ==:VCH7oIzEYEq++Zgj/YwSKZQjG9eBoYrBdqkdmtT6JM7IsXfSglY6YN05KbIaYOp+rm8G8u7ZEn0lh0uAL1FBHg==)";
+      };
     };
 
     sonarr = {
