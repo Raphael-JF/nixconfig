@@ -18,4 +18,19 @@ in {
     prowlarr    = mk "prowlarr" config.nixflix.prowlarr.config.hostConfig.port;
     seerr       = mk "seerr" config.nixflix.seerr.port;  
   };
+
+  services.nginx.virtualHosts."jellyfin.${config.globals.server-url}" = {
+    forceSSL = true;
+    enableACME = true;
+
+    locations."/" = {
+      proxyPass = "http://${ns}:${config.nixflix.jellyfin.port}";
+
+      extraConfig = ''
+        allow 10.100.0.0/24;
+        deny all;
+      '';
+    };
+  };
+
 }
