@@ -1,100 +1,110 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, ... }:
 
 let
   domain = "dns.${config.globals.server-url}";
+
+  # "on" : AdGuard sur toutes les interfaces ; "off" : DNS normal
+   adguardDns = pkgs.writeShellApplication {
+    name = "adguard-dns-links";
+
+    runtimeInputs = [
+      pkgs.networkmanager
+      pkgs.systemd
+      pkgs.gawk
+    ];
+
+    text = ''
+      nmcli -t -f DEVICE,STATE device status \
+        | awk -F: '$1 != "lo" && $2 ~ /^connected/ {print $1}' \
+        | while read -r dev; do
+            if [ "$1" = on ]; then
+              resolvectl dns "$dev" 127.0.0.1
+              resolvectl domain "$dev" '~.'
+            else
+              resolvectl revert "$dev"
+            fi
+          done
+
+      # à l'arrêt, NetworkManager republie ses DNS
+      if [ "$1" = off ]; then
+        nmcli general reload dns-full
+      fi
+
+      resolvectl flush-caches
+    '';
+  };
 in
 {
   sops.secrets."adguard-doh-token" = {};
 
   sops.templates."dnsproxy.yaml" = {
-    owner = "root";
-    group = "root";
-    mode = "0400";
-
-    restartUnits = [ "dnsproxy.service" ];
-
+    restartUnits = [ "adguard-dns.service" ];
     content = ''
       listen-addrs:
         - "127.0.0.1"
-
       listen-ports:
         - 53
-
       upstream:
         - "https://${domain}/dns-query/${config.sops.placeholder."adguard-doh-token"}"
-
+      # Secours optionnel, seulement si AdGuard échoue
+      fallback:
+        - "https://dns.quad9.net/dns-query"
       bootstrap:
         - "1.1.1.1:53"
         - "9.9.9.9:53"
-
       cache: true
     '';
   };
 
-  systemd.services.dnsproxy = {
-    description = "AdGuard DNS over HTTPS proxy";
-
+  systemd.services.adguard-dns = {
+    description = "AdGuard DNS";
     wantedBy = [ "multi-user.target" ];
     after = [
-      "network.target"
       "sops-install-secrets.service"
+      "systemd-resolved.service"
+      "NetworkManager.service"
     ];
-
     requires = [ "sops-install-secrets.service" ];
 
     serviceConfig = {
-      ExecStart = "${pkgs.dnsproxy}/bin/dnsproxy --config-path=${config.sops.templates."dnsproxy.yaml".path}";
-
+      LoadCredential = "dnsproxy.yaml:${config.sops.templates."dnsproxy.yaml".path}";
+      ExecStart = "${pkgs.dnsproxy}/bin/dnsproxy --config-path=%d/dnsproxy.yaml";
+      # "+" : exécuté en root malgré DynamicUser
+      ExecStartPost = "+${adguardDns} on";
+      ExecStopPost = "+${adguardDns} off";
       Restart = "on-failure";
       RestartSec = 5;
 
-      User = "root";
+      DynamicUser = true;
+      AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+      CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
       NoNewPrivileges = true;
       ProtectSystem = "strict";
       ProtectHome = true;
       PrivateTmp = true;
-
-      CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
     };
   };
 
-  networking = {
-    nameservers = [ "127.0.0.1" ];
+  networking.networkmanager = {
+    dns = "systemd-resolved";
 
-    networkmanager = {
-      # Never import DNS settings from arbitrary networks.
-      dns = lib.mkForce "none";
-      settings.main."systemd-resolved" = false;
-
-      dispatcherScripts = [{
-        type = "basic";
-        source = pkgs.writeShellScript "bordeaux-inp-split-dns" ''
-          set -eu
-
-          # Only the existing Bordeaux-INP Wi-Fi profile is trusted.
-          [ "''${CONNECTION_UUID:-}" = "c0f024f1-444b-4b49-a2ea-b604e101110c" ] || exit 0
-
-          case "$2" in
-            up|dhcp4-change)
-              ${pkgs.systemd}/bin/resolvectl default-route "$1" no
-              ${pkgs.systemd}/bin/resolvectl domain "$1" '~bordeaux-inp.fr'
-              ${pkgs.systemd}/bin/resolvectl dns "$1" 10.210.18.138
-              ${pkgs.systemd}/bin/resolvectl flush-caches
-              ;;
-            down)
-              ${pkgs.systemd}/bin/resolvectl revert "$1" || true
-              ${pkgs.systemd}/bin/resolvectl flush-caches
-              ;;
-          esac
-        '';
-      }];
-    };
+    dispatcherScripts = [{
+      type = "basic";
+      source = pkgs.writeShellScript "adguard-dns-dispatcher" ''
+        case "$2" in
+          up|dhcp4-change|dhcp6-change|dns-change|reapply|vpn-up)
+            if ${pkgs.systemd}/bin/systemctl is-active --quiet adguard-dns.service; then
+              ${adguardDns} on
+            fi
+            ;;
+        esac
+      '';
+    }];
   };
 
   services.resolved = {
     enable = true;
     settings.Resolve = {
-      Domains = [ "~." ];
       FallbackDNS = "";
       LLMNR = false;
       MulticastDNS = false;
