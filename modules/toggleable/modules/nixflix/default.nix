@@ -79,10 +79,10 @@ in
         apiKey = secret "prowlarr-api-key";
         hostConfig.authenticationMethod = "external";
         indexers = [
-          { name = "1337x"; tags = [ "flaresolverr" ]; }
+          # { name = "1337x"; tags = [ "flaresolverr" ]; }
           { name =  "The Pirate Bay"; }
-          { name =  "EZTV"; tags = [ "flaresolverr" ];  }
-          { name = "kickasstorrents.to"; tags = [ "flaresolverr" ]; }
+          # { name =  "EZTV"; tags = [ "flaresolverr" ];  }
+          # { name = "kickasstorrents.to"; tags = [ "flaresolverr" ]; }
           { name = "LimeTorrents"; }
           { name = "Nyaa.si"; }
 

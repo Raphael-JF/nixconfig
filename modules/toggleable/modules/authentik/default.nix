@@ -126,6 +126,14 @@ in
         ""      "";
       }
     '';
+    virtualHosts."_" = {
+      default = true;
+      rejectSSL = true;
+      extraConfig = ''
+        return 444;
+      '';
+    };
+
     virtualHosts."auth.${domain}" = {
       forceSSL = true;
       enableACME = true;

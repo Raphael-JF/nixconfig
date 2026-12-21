@@ -29,6 +29,7 @@ in {
       extraConfig = ''
         allow 10.100.0.0/24;
         deny all;
+        error_page 403 =444;
       '';
     };
   };
