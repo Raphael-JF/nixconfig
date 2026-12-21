@@ -15,7 +15,7 @@ let
 
     text = ''
       nmcli -t -f DEVICE,STATE device status \
-        | awk -F: '$1 != "lo" && $2 ~ /^connected/ {print $1}' \
+        | awk -F: '$1 != "lo" && $1 != "wg-home" && $2 ~ /^connected/ {print $1}' \
         | while read -r dev; do
             if [ "$1" = on ]; then
               resolvectl dns "$dev" 127.0.0.1
