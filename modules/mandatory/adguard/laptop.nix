@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ lib, config, pkgs, ... }:
 
 let
   domain = "dns.${config.globals.server-url}";
@@ -70,9 +70,8 @@ in
       LoadCredential = "dnsproxy.yaml:${config.sops.templates."dnsproxy.yaml".path}";
       ExecStart = "${pkgs.dnsproxy}/bin/dnsproxy --config-path=%d/dnsproxy.yaml";
       # "+" : exécuté en root malgré DynamicUser
-      ExecStartPost = "+${adguardDns} on";
-      ExecStopPost = "+${adguardDns} off";
-      Restart = "on-failure";
+      ExecStartPost = "+${lib.getExe adguardDns} on";
+      ExecStopPost = "+${lib.getExe adguardDns} off";      Restart = "on-failure";
       RestartSec = 5;
 
       DynamicUser = true;
