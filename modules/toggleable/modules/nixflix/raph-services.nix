@@ -24,7 +24,7 @@ in {
     enableACME = true;
 
     locations."/" = {
-      proxyPass = "http://${ns}:${config.nixflix.jellyfin.port}";
+      proxyPass = "http://${ns}:${config.globals.ports.jellyfin}";
 
       extraConfig = ''
         allow 10.100.0.0/24;

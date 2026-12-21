@@ -19,7 +19,7 @@
       healthchecks = 8000;
       qbittorrent-frontend = 8010;
       homepage = 8082;
-      auth-backend = 8090;
+      jellyfin = 8096;
 
       authentix-server-http = 9000;
       authentix-worker-http = 9001;
