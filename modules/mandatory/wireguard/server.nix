@@ -1,53 +1,56 @@
-{ lib, config,   ... }:
-
+{ lib, config, ... }:
 
 let
-  laptop = config.globals.laptop;
+  wg = import ./functions.nix { inherit config lib; };
 
+  laptop = config.globals.laptop;
   homePort = config.globals.ports.wg-server-home;
   server = config.globals.server;
 in
-{
-  sops.secrets."wg-home-private" = {
-    sopsFile = ../../../secrets/wireguard-keys/server-home.key;
-    format = "binary";
-  };
-
-  networking.wg-quick.interfaces.wg-home = {
-  address = [ "${server.wg-home-ip}/24" ];
+lib.mkMerge [
+  (wg.mkWgQuick {
+    interface = "wg-home";
+    address = [ "${server.wg-home-ip}/24" ];
+    privateKeySecret = "wg-home-private";
     listenPort = homePort;
-    autostart = true;
-
-    privateKeyFile =
-      config.sops.secrets."wg-home-private".path;
 
     peers = [
       {
-        publicKey = lib.strings.trim (builtins.readFile ../../../secrets/wireguard-keys/laptop-home.pub);
+        publicKey = lib.strings.trim (
+          builtins.readFile ../../../secrets/wireguard-keys/laptop-home.pub
+        );
         allowedIPs = [ "${laptop.wg-home-ip}/32" ];
       }
-      { # iphone 6s
+      {
+        # iPhone 6s
         publicKey = "prd8hmQ0nVf4kSezaqhPqnqkDZUjooxWwXp8JhKc32E=";
-        allowedIPs = ["10.100.0.3/32"];
+        allowedIPs = [ "10.100.0.3/32" ];
       }
     ];
-  };
+  })
 
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
+  {
+    sops.secrets."wg-home-private" = {
+      sopsFile = ../../../secrets/wireguard-keys/server-home.key;
+      format = "binary";
+    };
 
-  networking.nat = {
-    enable = true;
-    externalInterface = "${config.globals.server.network-interface}";
-    internalInterfaces = [ "wg-home" ];
-    internalIPs = [ "10.100.0.0/24" ];
-  };
+    boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
 
-  networking.firewall = {
-    allowedUDPPorts = [ homePort ];
+    networking.nat = {
+      enable = true;
+      externalInterface = config.globals.server.network-interface;
+      internalInterfaces = [ "wg-home" ];
+      internalIPs = [ "10.100.0.0/24" ];
+    };
 
-    # Avec le backend nftables de NixOS
-    extraForwardRules = ''
-      iifname "wg-home" oifname "${config.globals.server.network-interface}" accept
-    '';
-  };
-}
+    networking.firewall = {
+      allowedUDPPorts = [ homePort ];
+
+      # Le NAT et le forwarding restent propres à ce serveur.
+      extraForwardRules = ''
+        iifname "wg-home" oifname "${config.globals.server.network-interface}" accept
+      '';
+    };
+  }
+]
