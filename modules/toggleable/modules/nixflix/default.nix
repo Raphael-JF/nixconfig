@@ -24,6 +24,7 @@ in
 
   nixflix = {
     enable = true;
+    postgres.enable = true;
     mediaDir = "/torrents/media";
     downloadsDir = "/torrents/downloads";
     mediaUsers = [ "raph" ];
