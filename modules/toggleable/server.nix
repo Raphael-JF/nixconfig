@@ -17,6 +17,6 @@
     ./modules/recipiz
     ./modules/no-suspend.nix
     ./modules/healthchecks.nix
-    ./modules/qbittorent
+    # ./modules/qbittorent
   ];
 }

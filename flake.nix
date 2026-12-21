@@ -5,6 +5,9 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-opencode.url = "github:NixOS/nixpkgs/9fbb54b33e91ee4ca368e35a78e0613c720600b3";
 
+    nixflix.url = "github:kiriwalawren/nixflix";
+    nixflix.inputs.nixpkgs.follows = "nixpkgs";    
+
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
  
@@ -42,6 +45,7 @@ outputs = { self, nixpkgs, ... }@inputs:
       modules = [
         inputs.disko.nixosModules.disko
         inputs.sopsNix.nixosModules.sops
+        inputs.nixflix.nixosModules.default
         ./hosts/${hostname}
       ];
     };
