@@ -95,7 +95,7 @@ in
         case "$2" in
           up|down|vpn-up|vpn-down|dhcp4-change|dhcp6-change|reapply)
             if ${pkgs.systemd}/bin/systemctl is-active --quiet adguard-dns.service; then
-              ${adguardDns} on
+              ${lib.getExe adguardDns} on
             fi
             ;;
         esac
