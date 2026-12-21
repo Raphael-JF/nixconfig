@@ -20,13 +20,13 @@ lib.mkMerge [
     peers = [
       # laptop
       {
-        publicKey = wg.pub ./keys/laptop-gaming.key;
+        publicKey = wg.pub ./keys/laptop-gaming.pub;
         allowedIPs = [ "${laptop.wg-gaming-ip}/32" ];
       }
 
       # iPhone 6s
       {
-        publicKey = wg.pub ./keys/iphone-gaming.key;
+        publicKey = wg.pub ./keys/iphone-gaming.pub;
         allowedIPs = [ "${iphone.wg-gaming-ip}/32" ];
       }
     ];
@@ -34,7 +34,7 @@ lib.mkMerge [
 
   (wg.mkNetworkManager {
     interface = "wg-home";
-    privateKeySecret = "laptop-wg-home";
+    privateKeySecret = "desktop-wg-home";
 
     peers = [
       {
@@ -61,6 +61,10 @@ lib.mkMerge [
   {
     sops.secrets."desktop-wg-gaming" = {
       sopsFile = ./keys/desktop-gaming.key;
+      format = "binary";
+    };
+    sops.secrets."desktop-wg-home" = {
+      sopsFile = ./keys/desktop-home.key;
       format = "binary";
     };
 

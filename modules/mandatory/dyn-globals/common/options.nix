@@ -17,6 +17,8 @@ in
       luks-root-part = stringOption;
       wg-gaming-ip = stringOption;
       wg-gaming-windows-ip = stringOption;
+      wg-home-ip = stringOption;
+
     };
 
     server = {
@@ -30,6 +32,9 @@ in
       wg-home-ip = stringOption;
     };
 
-    iphone.wg-home-ip = stringOption;
+    iphone = {
+      wg-home-ip = stringOption;
+      wg-gaming-ip = stringOption;
+    };
   };
 }
