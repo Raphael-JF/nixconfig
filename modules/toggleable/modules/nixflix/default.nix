@@ -101,10 +101,16 @@ in
       enable = true;
       vpn.enable = true;
       apiKey = secret "jellyfin-api-key";
-      users.raph = {
-        mutable = false;
-        policy.isAdministrator = true;
-        password = secret "jellyfin-admin-password";
+      users = {
+        raph = {
+          mutable = false;
+          policy.isAdministrator = true;
+          password = secret "jellyfin-admin-password";
+        };
+        egide = {
+          mutable = true;
+          policy.isAdministrator = false;
+          password = secret "jellyfin-admin-password";
       };
       encoding = {
         hardwareAccelerationType = "vaapi";
