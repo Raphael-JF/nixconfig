@@ -111,6 +111,7 @@ in
           mutable = true;
           policy.isAdministrator = false;
           password = secret "jellyfin-admin-password";
+        };
       };
       encoding = {
         hardwareAccelerationType = "vaapi";
