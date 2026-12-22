@@ -109,4 +109,6 @@ in
       network.knownProxies = [ config.vpnNamespaces.torrent.bridgeAddress ];
     };
   };
+
+  users.users.jellyfin.extraGroups = [ "render" "video" ]; # for igpu usage
 }
