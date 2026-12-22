@@ -11,6 +11,7 @@
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-uuid/2bd031fa-cdcf-4beb-a1e1-2c60bd82ec1e";
   hardware.graphics.extraPackages = with pkgs; [ intel-media-driver ];
+  boot.kernelParams = [ "i915.enable_guc=2" ];
 
   sops.secrets.cryptssd-key = {
     sopsFile = ../../secrets/keys/cryptssd.key.enc;
