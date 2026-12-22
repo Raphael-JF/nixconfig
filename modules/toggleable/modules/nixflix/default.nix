@@ -121,6 +121,7 @@ in
     dataDir = "/var/lib/bazarr";
   };
   users.users.bazarr.extraGroups = [ "media" ];
+  systemd.services.bazarr.serviceConfig.SupplementaryGroups = [ "media" ];
 
   systemd.services.bazarr.vpnConfinement = {
     enable = true;
