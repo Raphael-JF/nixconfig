@@ -10,7 +10,7 @@
 
   boot.initrd.luks.devices.cryptroot.device =
     "/dev/disk/by-uuid/2bd031fa-cdcf-4beb-a1e1-2c60bd82ec1e";
-  hardware.graphics.extraPackages = with pkgs; [ intel-media-driver ];
+  hardware.graphics.extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt ];
 
   sops.secrets.cryptssd-key = {
     sopsFile = ../../secrets/keys/cryptssd.key.enc;
