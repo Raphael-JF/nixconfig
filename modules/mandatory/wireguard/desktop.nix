@@ -40,7 +40,7 @@ lib.mkMerge [
       {
         publicKey = wg.pub ./keys/server-home.pub;
         endpoint = "${config.globals.server-url}:${toString homePort}";
-        allowedIPs = [ "0.0.0.0/0" ]; # route all traffic through the server
+        allowedIPs = [ "0.0.0.0/0" "::/0" ]; # route all traffic through the server
         persistentKeepalive = 25;
       }
     ];
@@ -56,7 +56,11 @@ lib.mkMerge [
 
     # IPv6 is supported by the helper. Keep the existing profile behavior
     # until IPv6 tunnel addresses and peer AllowedIPs have been allocated.
-    ipv6.method = "disabled";
+    ipv6 = {
+      method = "manual";
+      address1 = "fd00:100::4/64";
+      never-default = false;
+    };
   })
 
   {

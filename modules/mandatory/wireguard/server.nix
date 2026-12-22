@@ -34,6 +34,11 @@ lib.mkMerge [
         publicKey = wg.pub ./keys/desktop-home.pub;
         allowedIPs = [ "${desktop.wg-home-ip}/32" ];
       }
+      {
+        # pote
+        publicKey = wg.pub ./keys/egide-home.pub;
+        allowedIPs = [ "10.100.0.5/32" ];
+      }
     ];
   })
   {
