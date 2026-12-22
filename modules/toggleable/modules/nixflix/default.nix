@@ -115,4 +115,20 @@ in
   };
 
   users.users.jellyfin.extraGroups = [ "render" "video" ]; # for igpu usage
+
+  services.bazarr = {
+  enable = true;
+  dataDir = "/var/lib/bazarr";
+  };
+
+  systemd.services.bazarr.vpnConfinement = {
+    enable = true;
+    vpnNamespace = "torrent";
+  };
+
+  vpnNamespaces.torrent.portMappings = [{
+    from = config.globals.ports.bazarr;
+    to = config.globals.ports.bazarr;
+    protocol = "tcp";
+  }];
 }

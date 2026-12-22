@@ -17,6 +17,7 @@ in {
     radarr      = mk "radarr"   config.nixflix.radarr.config.hostConfig.port;
     prowlarr    = mk "prowlarr" config.nixflix.prowlarr.config.hostConfig.port;
     seerr       = mk "seerr" config.nixflix.seerr.port;  
+    bazarr = mk "bazarr" config.globals.ports.bazarr;
   };
 
   services.nginx.virtualHosts."jellyfin.${config.globals.server-url}" = {
