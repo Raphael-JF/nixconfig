@@ -117,8 +117,8 @@ in
   users.users.jellyfin.extraGroups = [ "render" "video" ]; # for igpu usage
 
   services.bazarr = {
-  enable = true;
-  dataDir = "/var/lib/bazarr";
+    enable = true;
+    dataDir = "/var/lib/bazarr";
   };
 
   systemd.services.bazarr.vpnConfinement = {
