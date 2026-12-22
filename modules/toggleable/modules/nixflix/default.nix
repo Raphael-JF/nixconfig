@@ -107,7 +107,7 @@ in
         password = secret "jellyfin-admin-password";
       };
       encoding = {
-        hardwareAccelerationType = "qsv";
+        hardwareAccelerationType = "vaapi";
         enableHardwareEncoding = true;
       };
       network.knownProxies = [ config.vpnNamespaces.torrent.bridgeAddress ];
