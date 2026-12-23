@@ -18,8 +18,8 @@
     sops.secrets.nextcloud-password = {};
 
     systemd.tmpfiles.rules = [
-        "d /data/nextcloud/nextcloud 0755 nextcloud nextcloud -"
-        "d /data/nextcloud/nextcloud/data 0755 nextcloud nextcloud -"
+        "d /data/nextcloud 0755 nextcloud nextcloud -"
+        "d /data/nextcloud/data 0755 nextcloud nextcloud -"
     ];
 
     services.nextcloud = {

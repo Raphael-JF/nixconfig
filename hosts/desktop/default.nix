@@ -17,6 +17,12 @@
       fsType = "vfat";
     };
 
+    fileSystems."/jeux" = {
+      device = "/dev/disk/by-label/jeux";
+      fsType = "ext4";
+      options = [ "nofail" "noatime" "x-gvfs-show" ];
+    };
+
     boot.initrd.luks.devices.cryptroot2.device = config.globals.desktop.luks-root-part;
 
 
