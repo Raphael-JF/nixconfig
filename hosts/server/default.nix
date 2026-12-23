@@ -99,6 +99,12 @@
       };
     };
   };
+
+  systemd.network.links."10-lan" = {
+    matchConfig.PermanentMACAddress = "00:e0:4e:71:da:a9";
+    linkConfig.Name = config.globals.server.network-interface;
+  };
+
   systemd.defaultUnit = lib.mkForce "multi-user.target";
 
   sops.secrets.qbittorrent-api-key = {
