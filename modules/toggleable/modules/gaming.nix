@@ -13,6 +13,7 @@
         echo "Starting autoclicker..."
         exec ${pkgs.theclicker}/bin/theclicker run -d"/dev/input/event0" -c25 -C0 -l72 -r73 -H 
       '')
+      pkgs.bottles
     ];
     programs.steam.enable = true;
 
