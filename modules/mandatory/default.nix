@@ -15,7 +15,6 @@
     ./ssh-server.nix
     ./git.nix
     ./nvim.nix
-    ./windows-manager
     ./remote-boot
     ./wireguard
     ./backup-raid
