@@ -90,6 +90,28 @@ in
     key = "authentik-api-key";
   };
 
+  nixpkgs.overlays = [
+    (_: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (pyFinal: pyPrev: {
+          cron-converter = pyPrev.cron-converter.overridePythonAttrs (_: {
+            version = "1.3.1";
+            src = prev.fetchFromGitHub {
+              owner = "Sonic0";
+              repo = "cron-converter";
+              rev = "v1.3.1";
+              hash = "sha256-zNDEBckvSwnqBfNyh5Gv7ICOsPaSx2NKl92ZlyDfukw=";
+            };
+            build-system = [ pyFinal.setuptools ];
+            dependencies = [ pyFinal.python-dateutil ];
+            postPatch = "";
+            doCheck = false;
+          });
+        })
+      ];
+    })
+  ];
+
 
   users.groups.${authentikGroup} = { };
 
@@ -152,5 +174,8 @@ in
 
       locations."/".return = "301 https://auth.${domain}$request_uri";
     };
+
+
+
   };  
 }

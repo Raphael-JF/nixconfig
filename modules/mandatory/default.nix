@@ -6,6 +6,7 @@
     ./boot.nix  
     ./dyn-globals
     ./locale.nix
+    ./local-download.nix
     ./nix.nix
     ./networking.nix
     ./packages.nix
