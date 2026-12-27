@@ -1,22 +1,19 @@
- let 
-
-    stable-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    unstable-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    # this is the nixpkgs on 24 december 2026. I plan to go to a stable release of nixpkgs, but i want to avoid downgrading some important services (especially on server), so i will wait a bit before doing that. Apparently it is possible to know the packages that will be downgraded by a rebuild, so i can use that to decide if i want to go to a stable release or not.
-    # DONT FORGET TO REMOVE THE NIXPKGS overlay in authentik/default.nix because i did that for a dependency for authentik
-
-    locked-nixpkgs.url = "github:NixOS/nixpkgs/cdaea047fcab9e534ffff5011e32872ec500665d";
-    in
-
 {
   description = "raph's NixOS infrastructure";
 
   inputs = {
-    inherit stable-nixpkgs unstable-nixpkgs locked-nixpkgs;
-    server-nixpkgs.url = locked-nixpkgs.url;
-    laptop-nixpkgs.url = locked-nixpkgs.url;
-    desktop-nixpkgs.url = stable-nixpkgs.url;
+    stable-nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    unstable-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+
+    # this is the nixpkgs on 24 december 2026. I plan to go to a stable release of nixpkgs, but i want to avoid downgrading some important services (especially on server), so i will wait a bit before doing that. Apparently it is possible to know the packages that will be downgraded by a rebuild, so i can use that to decide if i want to go to a stable release or not.
+    # DONT FORGET TO REMOVE THE NIXPKGS overlay in authentik/default.nix because i did that for a dependency for authentik
+    locked-nixpkgs.url = "github:NixOS/nixpkgs/cdaea047fcab9e534ffff5011e32872ec500665d";
+
+    server-nixpkgs.follows = "locked-nixpkgs";
+    laptop-nixpkgs.follows = "locked-nixpkgs";
+    desktop-nixpkgs.follows = "stable-nixpkgs";
+
 
     nixpkgs-opencode.url = "github:NixOS/nixpkgs/9fbb54b33e91ee4ca368e35a78e0613c720600b3";
 

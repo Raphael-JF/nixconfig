@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, hostname, ... }:
 
 {
   nix.settings = {
@@ -24,8 +24,7 @@
       pkgs.nil
   ];
 
-  nixpkgs.config.allowUnfree = true;
-  nix.registry.nixpkgs.flake = inputs.nixpkgs;
+  nix.registry.nixpkgs.flake = inputs."${hostname}-nixpkgs";
   nix.channel.enable = false;
 }
 
