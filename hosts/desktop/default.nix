@@ -34,9 +34,6 @@
       algorithm = "zstd";
     };
 
-    
-    raph.os-shared.device = "/dev/disk/by-uuid/FB1D-3309";
-
 
     # run kitty at startup
     environment.etc."xdg/autostart/kitty.desktop".text = ''
