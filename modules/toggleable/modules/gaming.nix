@@ -4,7 +4,6 @@
   config = { 
     services.zerotierone.enable = true; # for modding and multiplayer
     environment.systemPackages = [
-      pkgs.heroic
       pkgs.discord
       pkgs.prismlauncher
       (pkgs.writeShellScriptBin "autoclicker" ''
@@ -15,7 +14,6 @@
       '')
       pkgs.bottles
     ];
-    programs.steam.enable = true;
 
 
     services.sunshine = {
