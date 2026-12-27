@@ -2,20 +2,17 @@
   description = "raph's NixOS infrastructure";
 
   inputs = {
-    # Système : stable
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-
-    # Neovim : unstable
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    # opencode: old
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-opencode.url = "github:NixOS/nixpkgs/9fbb54b33e91ee4ca368e35a78e0613c720600b3";
+
+    nixflix.url = "github:kiriwalawren/nixflix";
+    nixflix.inputs.nixpkgs.follows = "nixpkgs";    
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
-
+ 
     myNvim.url = "path:./packages/nvim";
-    myNvim.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    myNvim.inputs.nixpkgs.follows = "nixpkgs";
 
     latexTemplates.url = "github:Raphael-JF/Latex-templates"; 
     latexTemplates.inputs.nixpkgs.follows = "nixpkgs";
