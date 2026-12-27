@@ -21,6 +21,7 @@
   # moonlight to stream games from my desktop to my laptop
   environment.systemPackages = with pkgs; [
     moonlight-qt
+    nextcloud-client
   ];
 
   system.stateVersion = "26.05";

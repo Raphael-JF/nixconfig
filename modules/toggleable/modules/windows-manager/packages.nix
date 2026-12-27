@@ -19,7 +19,6 @@
     ffmpegthumbnailer # minitatures for videos
     poppler # miniatures for pdfs
     gdk-pixbuf # minituares for images
-    nextcloud-client
 
     anki-bin
     firefox
