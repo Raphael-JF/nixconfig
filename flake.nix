@@ -14,9 +14,6 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixflix.url = "github:kiriwalawren/nixflix";
-    nixflix.inputs.nixpkgs.follows = "nixpkgs";  
-
     myNvim.url = "path:./packages/nvim";
     myNvim.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
@@ -31,7 +28,6 @@
 
     sopsNix.url = "github:Mic92/sops-nix";
     sopsNix.inputs.nixpkgs.follows = "nixpkgs";
-
   };
 
 outputs = { self, nixpkgs, ... }@inputs:
