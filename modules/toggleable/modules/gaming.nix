@@ -2,7 +2,6 @@
 {
 
   config = { 
-    services.zerotierone.enable = true; # for modding and multiplayer
     environment.systemPackages = [
       pkgs.discord
       pkgs.prismlauncher

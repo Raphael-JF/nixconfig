@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "espidf": {
+      "inputs": {
+        "nixpkgs": [
+          "stable-nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790779005,
+        "narHash": "sha256-9k/9GHnFjkkiViqW3olmBlyJGcWbYohFSaVKv+Vvxbs=",
+        "owner": "hnaderi",
+        "repo": "espidf-nix",
+        "rev": "79f70365daf428432a27f940d4d511a7de50a084",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hnaderi",
+        "repo": "espidf-nix",
+        "type": "github"
+      }
+    },
     "latexTemplates": {
       "inputs": {
         "nixpkgs": [
@@ -153,6 +173,7 @@
           "stable-nixpkgs"
         ],
         "disko": "disko",
+        "espidf": "espidf",
         "laptop-nixpkgs": [
           "locked-nixpkgs"
         ],

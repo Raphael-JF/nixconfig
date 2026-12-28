@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./latexTemplate.nix
@@ -6,6 +6,9 @@
   ]; 
   
   config = {
+    nixpkgs.overlays = [
+      inputs.espidf.overlays.default
+    ];
     environment.systemPackages = [
       pkgs.gnumake
       pkgs.man-pages
@@ -25,6 +28,7 @@
       pkgs.flex
       pkgs.bison
       
+
       # java 
       pkgs.openjdk
       pkgs.plantuml
@@ -33,6 +37,8 @@
 
 
       pkgs.postgresql
+
+      pkgs.esp-idf
     ];
   };
 }

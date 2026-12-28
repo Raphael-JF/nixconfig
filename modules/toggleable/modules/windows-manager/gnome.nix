@@ -5,7 +5,11 @@
 
     environment.systemPackages = with pkgs; [
       gnome-tweaks
-      gnomeExtensions.copyous
+      (pkgs.gnomeExtensions.copyous.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          grep -rl "${pkgs.libgda6}" $out | xargs sed -i "s|${pkgs.libgda6}|${pkgs.libgda5}|g"
+        '';
+      })) # because lbgda6 makes copyous crash on startup
       gnomeExtensions.gsconnect
       gnomeExtensions.no-overview
     ];

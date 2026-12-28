@@ -23,9 +23,12 @@
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "laptop-nixpkgs"; # because only laptop uses it
+
+    espidf.url = "github:hnaderi/espidf-nix";
+    espidf.inputs.nixpkgs.follows = "stable-nixpkgs"; 
  
     myNvim.url = "path:./packages/nvim";
-    myNvim.inputs.nixpkgs.follows = "unstable-nixpkgs";
+    myNvim.inputs.nixpkgs.follows = "unstable-nixpkgs"; # to have the latest version
 
     latexTemplates.url = "github:Raphael-JF/Latex-templates"; 
     latexTemplates.inputs.nixpkgs.follows = "stable-nixpkgs";
