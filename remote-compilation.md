@@ -35,3 +35,11 @@ sudo /nix/store/xxxxx-nixos-system-raph-desktop-.../bin/switch-to-configuration 
 ```
 
 Petite précision : `nix copy` transfère toute la closure, pas seulement le résultat principal. Et le build se fait entièrement sur le serveur.
+
+
+### taille de la closure
+Pour voir la taille de la closure. Sur le serveur, après ton build :
+
+```bash
+nix path-info -Sh ./result
+```
