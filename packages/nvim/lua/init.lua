@@ -87,6 +87,7 @@ vim.keymap.set('n', '<C-a>a', 'ggVG', { desc = 'Select all' })
 -- auto save on insert leave and text changed
 vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
   pattern = "*",
+  nested = true,
   callback = function()
     if vim.bo.modified then
       vim.cmd("silent! write")
@@ -108,11 +109,6 @@ vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Voir les référence
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Voir l'implémentation" }) 
 vim.keymap.set("n", "gk", vim.lsp.buf.hover, { desc = "Afficher la documentation (hover)" })-- doing it the hard way 
 
-vim.api.nvim_create_autocmd("BufEnter", {
-    callback = function()
-        vim.cmd("lsp restart")
-    end,
-})
 
 vim.keymap.set('', '<Up>', '<Nop>', { noremap = true, silent = true })
 vim.keymap.set('', '<Down>', '<Nop>', { noremap = true, silent = true })
