@@ -1,3 +1,21 @@
+-- ESP-IDF cross-compiler pour clangd
+local esp_idf_drivers = vim.fn.glob(
+    vim.fn.expand(
+        "~/.espressif/tools/xtensa-esp-elf/*/xtensa-esp-elf/bin/xtensa-esp32-elf-g++"
+    ),
+    false,
+    true
+)
+
+vim.lsp.config("clangd", {
+    cmd = vim.list_extend(
+        { "clangd" },
+        vim.tbl_map(function(driver)
+            return "--query-driver=" .. driver
+        end, esp_idf_drivers)
+    ),
+})
+
 local servers = {
     clangd = "clangd",
     pyright = "pyright",

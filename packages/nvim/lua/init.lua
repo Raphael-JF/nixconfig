@@ -106,7 +106,13 @@ vim.diagnostic.config({
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Aller à la définition" }) 
 vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Voir les références" }) 
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Voir l'implémentation" }) 
-vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Afficher la documentation (hover)" })-- doing it the hard way 
+vim.keymap.set("n", "gk", vim.lsp.buf.hover, { desc = "Afficher la documentation (hover)" })-- doing it the hard way 
+
+vim.api.nvim_create_autocmd("BufEnter", {
+    callback = function()
+        vim.cmd("lsp restart")
+    end,
+})
 
 vim.keymap.set('', '<Up>', '<Nop>', { noremap = true, silent = true })
 vim.keymap.set('', '<Down>', '<Nop>', { noremap = true, silent = true })
