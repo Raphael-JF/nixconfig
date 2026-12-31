@@ -25,6 +25,7 @@ in
       ip = stringOption;
       network-interface = stringOption;
       wg-home-ip = stringOption;
+      wg-guest-ip = stringOption;
     };
 
     laptop = {

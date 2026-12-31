@@ -34,6 +34,7 @@
       qbittorrent-torrenting = 46777; # must be the same as the port in airvpn
       wg-server-home = 51820;
       wg-desktop-gaming = 51821;
+      wg-server-guest = 51822;
     };
 
     desktop = {
@@ -49,6 +50,7 @@
       ip = "192.168.1.37";
       network-interface = "lan0";
       wg-home-ip = "10.100.0.1";
+      wg-guest-ip = "10.102.0.1";
     };
 
     laptop = {

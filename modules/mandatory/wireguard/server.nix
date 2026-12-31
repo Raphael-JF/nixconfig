@@ -41,14 +41,45 @@ lib.mkMerge [
       }
     ];
   })
+  
+  ( wg.mkWgQuick {
+    interface = "wg-guest";
+    address = [ "${server.wg-guest-ip}/24" ];
+    privateKeySecret = "server-wg-guest";
+    listenPort = config.globals.ports.wg-server-guest;
+    peers = [
+      {
+        # katty
+        publicKey = wg.pub ./keys/guest/katty.pub;
+        allowedIPs = [ "${server.wg-guest-ip}/32" ];
+      }
+    ];
+  })
+
   {
 
     sops.secrets."server-wg-home" = {
       sopsFile = ./keys/server-home.key;
       format = "binary";
     };
+    sops.secrets."server-wg-guest" = {
+      sopsFile = ./keys/server-guest.key;
+      format = "binary";
+    };
 
     boot.kernel.sysctl."net.ipv4.ip_forward" = lib.mkForce 1;
+
+
+    networking.firewall = {
+      # les invités se parlent entre eux, mais ne sortent pas du réseau
+      extraCommands = ''
+        iptables -D FORWARD -i wg-guest ! -o wg-guest -j DROP 2>/dev/null || true
+        iptables -I FORWARD -i wg-guest ! -o wg-guest -j DROP
+      '';
+      extraStopCommands = ''
+        iptables -D FORWARD -i wg-guest ! -o wg-guest -j DROP 2>/dev/null || true
+      '';
+    };
 
     networking.nat = {
       enable = true;
@@ -58,7 +89,7 @@ lib.mkMerge [
     };
 
     networking.firewall = {
-      allowedUDPPorts = [ homePort ];
+      allowedUDPPorts = [ homePort config.globals.ports.wg-server-guest ];
 
       # first, allow traffic from wg-home to the server's network interface and to itself
       # then, allow traffic from wg-home to wg-home (for peer-to-peer communication) (not quite used but good to have)
