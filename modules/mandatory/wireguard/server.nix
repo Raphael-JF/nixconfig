@@ -51,7 +51,7 @@ lib.mkMerge [
       {
         # katty
         publicKey = wg.pub ./keys/guest/katty.pub;
-        allowedIPs = [ "${server.wg-guest-ip}/32" ];
+        allowedIPs = [ "10.102.0.2/32" ];
       }
     ];
   })

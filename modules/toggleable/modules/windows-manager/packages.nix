@@ -6,13 +6,14 @@
     baobab
     nautilus
     gnome-disk-utility
-    (pkgs.totem.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      substituteInPlace $out/share/applications/org.gnome.Totem.desktop \
-        --replace-fail 'Exec=totem %U' 'Exec=env GDK_BACKEND=x11 totem %U' \
-        --replace-fail 'DBusActivatable=true' 'DBusActivatable=false'
-    '';
-    }))
+    # (pkgs.totem.overrideAttrs (old: {
+    # postInstall = (old.postInstall or "") + ''
+    #   substituteInPlace $out/share/applications/org.gnome.Totem.desktop \
+    #     --replace-fail 'Exec=totem %U' 'Exec=env GDK_BACKEND=x11 totem %U' \
+    #     --replace-fail 'DBusActivatable=true' 'DBusActivatable=false'
+    # '';
+    # }))
+    totem
     loupe # image viewer
 
 

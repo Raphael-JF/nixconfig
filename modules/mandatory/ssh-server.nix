@@ -28,6 +28,6 @@
     ../../public-ssh-keys/laptop.pub
     ../../public-ssh-keys/server.pub
     ../../public-ssh-keys/iphone.pub
-    ../../public-ssh-keys/enseirb.pub
+    # ../../public-ssh-keys/enseirb.pub
   ];
 }

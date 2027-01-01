@@ -18,7 +18,7 @@ in
 
     shellAliases = lib.mkMerge ([{
       battery = "cat /sys/class/power_supply/BAT0/capacity";
-      rebuild = "nh os switch ~/nixconfig -H ${hostname}";
+      rebuild = "nh os switch path:~/nixconfig -H ${hostname}";
 
       ls = "eza --icons=auto";
       ll = "eza --icons=auto -lah --group";
