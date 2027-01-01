@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, hostname, ... }:
 
 {
   nix.settings = {
@@ -24,7 +24,7 @@
       pkgs.nil
   ];
 
-  nix.registry.nixpkgs.flake = inputs."stable-nixpkgs";
+  nix.registry.nixpkgs.flake = inputs."${hostname}-nixpkgs";
   nix.channel.enable = false;
 }
 
